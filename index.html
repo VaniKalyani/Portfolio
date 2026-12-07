@@ -30,7 +30,8 @@
     /* NAV */
     nav{ position:sticky; top:0; z-index:50; background:rgba(242,239,231,.82); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
     .navbar{ display:flex; align-items:center; justify-content:space-between; padding:18px 40px; max-width:1200px; margin:0 auto; }
-    .brand{ font-family:"Instrument Sans",sans-serif; font-size:22px; font-weight:600; color:var(--ink); letter-spacing:.14em; cursor:pointer; }
+    .brand{ font-family:"Instrument Sans",sans-serif; font-size:22px; font-weight:600; color:#3CAEBB; letter-spacing:.14em; cursor:pointer; }
+    .brand .brand-accent{ color:var(--ink); }
     .navlinks{ display:flex; gap:30px; align-items:center; font-size:15px; }
     .navlinks a{ color:var(--ink-soft); cursor:pointer; position:relative; }
     .navlinks a::after{ content:""; position:absolute; left:0; right:100%; bottom:-5px; height:1.5px; background:var(--deep); transition:right .3s ease; }
@@ -45,7 +46,7 @@
     .hero{ position:relative; overflow:visible; }
     .hero-inner{ display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; min-height:74vh; padding:44px 0 84px; }
     .kicker{ display:inline-flex; align-items:center; gap:10px; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); }
-    h1.headline{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(34px,4.6vw,62px); line-height:1.06; margin:22px 0 0; color:var(--ink); min-height:1.9em; }
+    h1.headline{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(34px,4.6vw,62px); line-height:1.06; margin:40px 0 0; color:var(--ink); min-height:1.9em; }
     h1.headline em{ color:var(--deep); font-style:italic; }
     /* Word-cycler: the current role dissolves upward as a wave, the next rises in as a wave */
     .rotator{ display:inline-block; color:var(--deep); font-style:italic; white-space:nowrap; }
@@ -110,6 +111,8 @@
     .tile-big{ display:block; text-decoration:none; position:relative; min-height:300px; border-radius:24px; overflow:hidden; color:#fff; cursor:pointer; box-shadow:0 14px 34px rgba(51,104,160,.16); animation:floatY 7s ease-in-out infinite; transition:scale .4s ease, box-shadow .4s ease; }
     .tile-big:hover{ scale:1.015; box-shadow:0 30px 56px rgba(51,104,160,.26); }
     .tile-big .cover{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+    .tile-big.tile-cover{ background:#25398a; }
+    .tile-big.tile-cover .cover{ object-fit:cover; object-position:center; }
     .tile-big .scrim{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,50,74,.05) 30%, rgba(22,50,74,.62)); z-index:1; }
     .tb-content{ position:absolute; inset:0; z-index:2; padding:34px; display:flex; flex-direction:column; justify-content:flex-end; }
     .tb-content .tag{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.9; }
@@ -247,12 +250,312 @@
     }
     @media (max-width:560px){ .garden{ column-count:1; } }
     @media (prefers-reduced-motion:reduce){ *{ animation-duration:.001s !important; animation-iteration-count:1 !important; } .reveal,.g-item{ opacity:1; transform:none; translate:0 0; filter:none; } }
+
+    /* ================= SAHAKAAR CASE STUDY (#v-sahakaar) ================= */
+    #v-sahakaar{ --navy:#293681; --sky:#95CCDD; }
+    .cs-main{ min-width:0; }
+    #v-sahakaar .wrap{ max-width:1020px; }
+    #v-sahakaar [id]{ scroll-margin-top:92px; }
+
+    /* sticky side nav (scroll-spy) */
+    #v-sahakaar{ --mid:#4E9CB8; --cs-card:#FBF9F3; --cs-bd:rgba(41,54,129,.08); }
+    .cs-sidenav{ display:none; }
+    @media (min-width:1200px){
+      #v-sahakaar.active{ display:grid; grid-template-columns:196px minmax(0,1040px); justify-content:center; column-gap:44px; align-items:start; }
+      #v-sahakaar .cs-sidenav{ display:flex; flex-direction:column; gap:15px; position:sticky; top:108px; padding-top:40px; }
+      #v-sahakaar .cs-main{ grid-column:2; }
+      #v-sahakaar .wrap{ padding:0 10px; max-width:none; }
+      #v-sahakaar .cs-sec{ padding:72px 10px; }
+    }
+    .cs-navitem{ display:flex; align-items:center; gap:13px; cursor:pointer; color:var(--ink-soft); }
+    .cs-navitem .cs-dot{ width:9px; height:9px; border-radius:50%; border:1.5px solid var(--mid); flex:0 0 auto; transition:all .25s ease; }
+    .cs-navitem .cs-lbl{ font-size:14px; line-height:1.2; transition:color .25s ease; }
+    .cs-navitem:hover{ color:var(--deep); } .cs-navitem:hover .cs-dot{ border-color:var(--deep); }
+    .cs-navitem.active{ color:var(--deep); } .cs-navitem.active .cs-dot{ background:var(--deep); border-color:var(--deep); }
+    .cs-navitem.active .cs-lbl{ font-weight:600; }
+
+    .cs-hero{ padding:40px 0 10px; }
+    .cs-crumb{ color:var(--mid); }
+    .cs-title{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(46px,8vw,104px); line-height:1; margin:10px 0 0; color:var(--ink); }
+    .cs-sub{ font-size:clamp(17px,1.6vw,21px); line-height:1.6; color:var(--ink-soft); max-width:36em; margin:22px 0 0; }
+    .cs-meta{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin:40px 0 6px; padding:26px 0 0; border-top:1px solid rgba(102,163,191,.34); }
+    .cs-meta .cs-ml{ display:block; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--mid); margin:0 0 7px; }
+    .cs-meta .cs-mv{ font-size:15px; color:var(--ink); line-height:1.4; }
+    .cs-hero-img{ width:100%; border-radius:26px; margin:40px 0 0; box-shadow:0 22px 54px rgba(41,54,129,.22); }
+
+    .cs-sec{ padding:70px 0; border-top:1px solid rgba(102,163,191,.22); }
+    .cs-sec:first-of-type{ border-top:0; }
+    .cs-secmark{ display:flex; align-items:baseline; gap:16px; margin:0 0 6px; }
+    .cs-secmark .cs-n{ font-size:14px; font-weight:600; letter-spacing:.14em; color:var(--mid); }
+    .cs-lead{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(26px,3.2vw,40px); line-height:1.14; color:var(--ink); margin:14px 0 0; max-width:20em; }
+    .cs-body{ font-size:17px; line-height:1.7; color:var(--ink-soft); max-width:40em; margin:18px 0 0; }
+    .cs-eyb{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--mid); margin:0 0 10px; }
+
+    /* >=20px breathing room above every heading and kicker */
+    #v-sahakaar h1, #v-sahakaar h2, #v-sahakaar h3, #v-sahakaar h4, #v-sahakaar h5,
+    #v-sahakaar .eyebrow, #v-sahakaar .cs-eyb{ padding-top:20px; }
+    #v-sahakaar .cs-secmark h2{ padding-top:0; }
+    #v-sahakaar .cs-eyb + .cs-lead, #v-sahakaar .eyebrow + .sec-title{ padding-top:0; }
+    #v-sahakaar .cs-op h5{ padding-top:0; }
+
+    .cs-cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:34px 0 0; }
+    .cs-card{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:16px; padding:28px 26px; box-shadow:0 6px 20px rgba(41,54,129,.05); }
+    .cs-card .cs-tag{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); font-weight:600; }
+    .cs-card p{ font-size:16px; line-height:1.6; color:var(--ink); margin:14px 0 0; }
+    .cs-card.cs-card--sol{ background:var(--foam); border-color:transparent; }
+
+    /* 01 context persona */
+    .cs-persona{ display:grid; grid-template-columns:260px 1fr; gap:34px; margin:34px 0 0; align-items:start; }
+    .cs-pcard{ background:#EDF3F7; color:var(--ink); border:1px solid var(--cs-bd); border-radius:20px; padding:30px; }
+    .cs-pcard .cs-pname{ font-family:"Cardo",serif; font-size:32px; line-height:1; margin:0 0 10px; color:var(--ink); }
+    .cs-pcard .cs-prole{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mid); font-weight:600; }
+    .cs-pcard .cs-pquote{ font-size:15px; line-height:1.55; margin:18px 0 0; color:var(--ink); }
+    .cs-defs{ display:grid; grid-template-columns:1fr 1fr; gap:22px 34px; }
+    .cs-def .cs-dl{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); font-weight:600; margin:0 0 7px; }
+    .cs-def p{ font-size:15.5px; line-height:1.55; color:var(--ink-soft); margin:0; }
+
+    /* 03 persona: one wide card */
+    .cs-persona2{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:20px; padding:32px; margin:34px 0 0; box-shadow:0 6px 20px rgba(41,54,129,.05); }
+    .cs-p2head{ display:flex; align-items:center; gap:22px; }
+    .cs-p2av{ width:96px; height:96px; flex:0 0 auto; border-radius:18px; border:1.5px solid var(--deep); background:#EEF4F8; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .cs-p2av img{ width:100%; height:100%; object-fit:contain; }
+    .cs-p2name{ font-family:"Cardo",serif; font-size:30px; line-height:1; color:var(--ink); margin:0; }
+    .cs-p2role{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mid); font-weight:600; margin:9px 0 0; }
+    .cs-p2quote{ font-size:clamp(18px,2vw,21px); line-height:1.5; color:var(--ink); margin:24px 0 0; max-width:50em; }
+    .cs-p2defs{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin:26px 0 0; }
+    .cs-p2defs .cs-dl{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); font-weight:600; margin:0 0 7px; }
+    .cs-p2defs p{ font-size:14.5px; line-height:1.5; color:var(--ink-soft); margin:0; }
+
+    /* 01 context: Meet Lakshmi + persona card beside How-might-we */
+    .cs-meet{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(30px,4vw,46px); line-height:1; color:var(--ink); margin:18px 0 0; }
+    .cs-ctx{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:28px 0 0; align-items:stretch; }
+    .cs-pcard2{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:20px; padding:30px; box-shadow:0 6px 20px rgba(41,54,129,.05); }
+    .cs-pcard2 .cs-p2head{ gap:18px; }
+    .cs-pcard2 .cs-p2av{ width:86px; height:86px; border-radius:16px; background:#fff; }
+    .cs-pcard2 .cs-p2name{ font-size:26px; }
+    .cs-pcard2-role{ font-size:13.5px; color:var(--ink-soft); margin:6px 0 0; }
+    .cs-pcard2-defs{ margin:24px 0 0; display:grid; gap:18px; }
+    .cs-pcard2-defs .cs-dl{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); font-weight:600; margin:0 0 6px; }
+    .cs-pcard2-defs p{ font-size:15px; line-height:1.55; color:var(--ink-soft); margin:0; }
+    .cs-hmw2{ background:#293681; color:#fff; border-radius:20px; padding:40px; display:flex; flex-direction:column; justify-content:center; }
+    .cs-hmw2 .cs-eyb{ color:#95CCDD; }
+    .cs-hmw2-q{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(22px,2.5vw,31px); line-height:1.32; margin:10px 0 0; color:#fff; }
+
+    .cs-day{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:30px 0 0; }
+    .cs-moment-c{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:16px; padding:22px; }
+    .cs-moment-c .cs-time{ font-size:13px; font-weight:600; color:var(--deep); }
+    .cs-moment-c .cs-when{ font-family:"Cardo",serif; font-weight:400; font-size:19px; line-height:1.1; color:var(--ink); margin:5px 0 12px; }
+    .cs-moment-c .cs-said{ font-size:14.5px; color:var(--ink-soft); line-height:1.5; }
+    .cs-vs{ margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--cs-bd); font-size:13.5px; line-height:1.5; }
+    .cs-vs .cs-td{ color:#BB4A3A; } .cs-vs .cs-sk{ color:var(--mid); margin-top:9px; }
+    .cs-vs b{ font-weight:600; letter-spacing:.02em; }
+
+    .cs-q3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:30px 0 0; }
+    .cs-q{ display:flex; gap:16px; align-items:flex-start; }
+    .cs-q .cs-qn{ font-family:"Cardo",serif; font-size:40px; color:var(--mid); line-height:1; }
+    .cs-q p{ font-size:16px; line-height:1.5; color:var(--ink); margin:4px 0 0; }
+
+    .cs-insights{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin:30px 0 0; }
+    .cs-ins{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:16px; padding:28px; }
+    .cs-ins .cs-ihead{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .cs-ins .cs-ie{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); font-weight:600; }
+    .cs-ins .cs-istat{ font-size:12px; font-weight:600; color:var(--ink-soft); background:#fff; border:1px solid var(--cs-bd); padding:3px 11px; border-radius:999px; }
+    .cs-ins h4{ font-family:"Cardo",serif; font-weight:400; font-size:24px; margin:0 0 8px; color:var(--ink); }
+    .cs-ins p{ font-size:15px; line-height:1.55; color:var(--ink-soft); margin:0; }
+    .cs-ins .cs-arrow{ display:block; margin:16px 0 0; font-size:14px; font-weight:600; color:var(--mid); }
+
+    .cs-tablewrap{ margin:30px 0 0; overflow-x:auto; border:1px solid var(--cs-bd); border-radius:16px; background:var(--cs-card); }
+    .cs-table{ width:100%; border-collapse:collapse; min-width:800px; }
+    .cs-table th{ text-align:left; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); font-weight:600; padding:15px 18px; background:#EFEADF; }
+    .cs-table td{ vertical-align:top; padding:22px 18px; border-top:1px solid var(--cs-bd); font-size:14.5px; line-height:1.5; color:var(--ink-soft); }
+    .cs-table td.cs-tool{ color:var(--ink); font-weight:600; width:168px; }
+    .cs-table td.cs-tool .cs-logo{ display:flex; align-items:center; gap:8px; height:30px; margin:0 0 12px; }
+    .cs-table td.cs-tool .cs-logo img{ height:26px; width:auto; max-width:144px; object-fit:contain; display:block; }
+    .cs-table td.cs-tool .cs-logo.cs-logo2 img{ height:19px; }
+    .cs-table td.cs-tool .cs-toolname{ display:block; }
+    .cs-table td.cs-tool small{ display:block; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mid); margin-top:5px; }
+    .cs-table td.cs-gap{ color:#BB4A3A; }
+    .cs-table td.cs-opp{ color:var(--ink); font-weight:600; }
+
+    /* differentiator + interview quote, two columns */
+    .cs-diff{ margin:40px 0 0; display:grid; grid-template-columns:1fr 360px; gap:40px; align-items:stretch; }
+    .cs-diff .cs-eyb{ color:var(--deep); }
+    .cs-diff-list ul{ margin:18px 0 0; padding:0; list-style:none; display:grid; gap:16px; }
+    .cs-diff-list li{ position:relative; padding-left:24px; font-size:16px; line-height:1.4; color:var(--ink); }
+    .cs-diff-list li::before{ content:""; position:absolute; left:0; top:8px; width:8px; height:8px; border-radius:50%; background:var(--mid); }
+    .cs-diff-quote{ background:#293681; border-radius:20px; padding:36px; display:flex; flex-direction:column; justify-content:center; }
+    .cs-dq{ font-size:clamp(20px,2.2vw,25px); font-weight:600; line-height:1.32; color:#fff; margin:0; }
+    .cs-dq-label{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#95CCDD; font-weight:600; margin:18px 0 0; }
+
+    .cs-quote{ margin:34px 0 0; font-family:"Cardo",serif; font-style:italic; font-size:clamp(22px,2.8vw,32px); line-height:1.35; color:var(--ink); max-width:24em; padding-left:22px; border-left:3px solid var(--deep); }
+
+    .cs-others{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:24px 0 0; }
+    .cs-op{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:16px; padding:22px 20px; }
+    .cs-op .cs-opk{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--mid); color:#fff; font-size:13px; font-weight:600; letter-spacing:0; }
+    .cs-op h5{ font-family:"Cardo",serif; font-weight:400; font-size:19px; margin:14px 0 3px; color:var(--ink); }
+    .cs-op .cs-oprole{ font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mid); font-weight:600; }
+    .cs-op p{ font-size:13.5px; line-height:1.5; color:var(--ink-soft); margin:12px 0 0; }
+    .cs-op p em{ font-style:italic; }
+
+    /* journey: stages across the top, attributes down the side */
+    .cs-jtable{ margin:30px 0 0; overflow-x:auto; border:1px solid var(--cs-bd); border-radius:16px; background:var(--cs-card); }
+    .cs-jtable table{ width:100%; border-collapse:collapse; min-width:820px; }
+    .cs-jtable th, .cs-jtable td{ text-align:left; padding:16px 18px; font-size:14px; line-height:1.4; vertical-align:top; }
+    .cs-jtable thead th{ background:#EFEADF; font-weight:600; color:var(--ink); }
+    .cs-jtable tbody th, .cs-jtable tbody td{ border-top:1px solid var(--cs-bd); }
+    .cs-jtable tbody td{ color:var(--ink-soft); }
+    .cs-jtable .cs-jrl{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); font-weight:600; white-space:nowrap; width:124px; }
+    .cs-jtable tr.cs-jr-today td{ color:#5E80A6; }
+    .cs-jtable tr.cs-jr-sk{ background:#E3F3F6; }
+    .cs-jtable tr.cs-jr-sk td{ color:var(--ink); }
+    .cs-jtable .cs-fb{ color:#BB4A3A; } .cs-jtable .cs-fa{ color:var(--mid); } .cs-jtable .cs-fg{ color:var(--mid); }
+
+    .cs-figure{ margin:30px 0 0; }
+    .cs-figure img{ width:100%; border-radius:18px; border:1px solid var(--cs-bd); background:#fff; }
+    .cs-figcap{ font-size:13px; color:var(--mid); margin:10px 0 0; }
+    .cs-outcome{ margin:30px 0 0; background:var(--foam); border-radius:20px; padding:28px 32px; }
+    .cs-outcome .cs-eyb{ color:var(--deep); }
+    .cs-outcome p{ font-size:16.5px; line-height:1.6; color:var(--ink); margin:8px 0 0; max-width:48em; }
+
+    /* 04 exploring: five-option board */
+    .cs-optboard{ display:grid; grid-template-columns:repeat(5,1fr); gap:22px; margin:32px 0 0; align-items:start; }
+    .cs-opt{ display:flex; flex-direction:column; }
+    .cs-opt-wire{ width:100%; max-width:168px; aspect-ratio:150/280; }
+    .cs-opt-wire img{ width:100%; height:100%; object-fit:contain; display:block; }
+    .cs-opt-title{ font-size:15px; font-weight:600; color:var(--ink); margin:18px 0 0; line-height:1.3; }
+    .cs-opt-title .cs-ol{ color:var(--mid); }
+    .cs-opt-chosen{ align-self:flex-start; margin:11px 0 0; font-size:11px; font-weight:600; letter-spacing:.04em; color:#fff; background:var(--mid); padding:4px 13px; border-radius:999px; }
+    .cs-opt-desc{ font-size:13.5px; line-height:1.5; color:var(--ink-soft); margin:14px 0 0; }
+    .cs-opt-rate{ margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--cs-bd); }
+    .cs-rhead{ display:flex; align-items:center; gap:8px; }
+    .cs-rhead .cs-rl{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mid); font-weight:600; }
+    .cs-rbadge{ font-size:11px; font-weight:600; padding:2px 11px; border-radius:999px; }
+    .cs-rbadge.good{ background:var(--mid); color:#fff; }
+    .cs-rbadge.weak{ background:var(--deep); color:#fff; }
+    .cs-rbadge.mixed{ background:rgba(22,50,74,.08); color:var(--ink-soft); }
+    .cs-rtext{ font-size:12.5px; line-height:1.45; color:var(--ink-soft); margin:9px 0 0; }
+    .cs-iters{ margin:46px 0 0; }
+    .cs-iters .cs-eyb{ color:var(--deep); }
+    .cs-iterboard{ display:grid; grid-template-columns:repeat(5,1fr); gap:22px; margin:18px 0 0; align-items:start; justify-items:center; }
+    .cs-iter{ margin:0; display:flex; flex-direction:column; align-items:center; }
+    .cs-iter figcaption{ margin-top:11px; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; }
+    .cs-iter--final figcaption{ color:var(--mid); }
+    .cs-decblock{ margin:38px 0 0; border-left:3px solid var(--mid); padding:4px 0 4px 22px; }
+    .cs-decblock .cs-eyb{ margin-bottom:6px; color:var(--deep); }
+    .cs-decblock p{ font-size:16px; line-height:1.6; color:var(--ink); margin:0; max-width:52em; }
+
+    .cs-principles{ margin:26px 0 0; font-size:16.5px; line-height:1.65; color:var(--ink-soft); max-width:44em; }
+    .cs-scoping{ margin:24px 0 0; border-left:3px solid var(--mid); padding:4px 0 4px 22px; }
+    .cs-scoping .cs-eyb{ margin-bottom:6px; }
+    .cs-scoping p{ font-size:16px; line-height:1.6; color:var(--ink); margin:0; max-width:48em; }
+
+    .cs-decision{ margin:40px 0 0; background:transparent; border:0; border-top:1px solid rgba(41,54,129,.1); border-radius:0; padding:36px 0 0; box-shadow:none; }
+    .cs-decision .cs-dn{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); font-weight:600; }
+    .cs-decision h4{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(22px,2.4vw,28px); margin:0 0 22px; color:var(--ink); }
+    .cs-ic{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px 32px; align-items:start; }
+    .cs-ic .cs-icl{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin:0 0 7px; }
+    .cs-ic p{ font-size:15.5px; line-height:1.5; color:var(--ink-soft); margin:0; }
+    .cs-ic .cs-chose .cs-icl{ color:var(--mid); }
+    .cs-ic .cs-chose p{ color:var(--ink); font-weight:600; }
+    .cs-ba{ grid-column:1 / -1; display:flex; align-items:stretch; gap:16px; flex-wrap:wrap; margin:24px 0 0; padding:0; border-top:0; }
+    .cs-ba .cs-chip{ flex:1 1 220px; display:flex; flex-direction:column; gap:5px; font-size:15px; line-height:1.4; padding:14px 18px; border-radius:14px; color:var(--ink); }
+    .cs-ba .cs-chip .cs-cl{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+    .cs-ba .cs-before{ background:#EFEADF; }
+    .cs-ba .cs-before .cs-cl{ color:var(--ink-soft); }
+    .cs-ba .cs-after{ background:var(--foam); }
+    .cs-ba .cs-after .cs-cl{ color:#2E8AA6; }
+    .cs-ba .cs-arr{ color:var(--mid); font-size:20px; align-self:center; }
+    .cs-flow{ margin:24px 0 0; text-align:center; }
+    .cs-flow img{ display:inline-block; width:auto; max-width:100%; height:auto; border-radius:16px; border:1px solid var(--cs-bd); background:#fff; image-rendering:-webkit-optimize-contrast; }
+    .cs-screens{ display:grid; gap:28px 18px; margin:26px 0 0; justify-items:center; }
+    .cs-screens.n2{ grid-template-columns:repeat(2,minmax(0,230px)); justify-content:center; }
+    .cs-screens.n4{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .cs-screens.n5{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .cs-screens.n7{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .cs-screen{ margin:0; display:flex; flex-direction:column; width:100%; max-width:230px; }
+    .cs-screen img{ width:100%; height:auto; display:block; border-radius:16px; border:1px solid var(--cs-bd); background:#fff; }
+    .cs-scap{ display:flex; gap:9px; margin-top:13px; align-items:flex-start; }
+    .cs-sn{ flex:0 0 auto; width:20px; height:20px; border-radius:50%; background:var(--mid); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+    .cs-scap-t b{ display:block; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.3; }
+    .cs-scap-t span{ display:block; font-size:12.5px; color:var(--ink-soft); line-height:1.4; margin-top:3px; }
+
+    .cs-mrow{ display:grid; grid-template-columns:300px 1fr; gap:48px; align-items:center; margin:48px 0 0; }
+    .cs-mrow.rev .cs-phone{ order:2; } .cs-mrow.rev .cs-mtext{ order:1; }
+    .cs-phone{ display:flex; justify-content:center; }
+    .cs-phone img{ width:100%; max-width:290px; border-radius:22px; filter:drop-shadow(0 20px 40px rgba(41,54,129,.20)); }
+    .cs-mtext .cs-mn{ font-size:13px; font-weight:600; letter-spacing:.14em; color:var(--mid); }
+    .cs-mtext h4{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(24px,2.8vw,32px); margin:8px 0 10px; color:var(--ink); }
+    .cs-mtext .cs-mlede{ font-size:16.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 16px; max-width:36em; }
+    .cs-bullets{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+    .cs-bullets li{ position:relative; padding-left:24px; font-size:15.5px; line-height:1.5; color:var(--ink); }
+    .cs-bullets li::before{ content:""; position:absolute; left:0; top:7px; width:8px; height:8px; border-radius:50%; background:var(--mid); }
+    .cs-solves{ display:inline-block; margin:18px 0 0; font-size:13px; color:var(--deep); background:var(--foam); padding:7px 15px; border-radius:999px; }
+
+    .cs-two{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:26px 0 0; }
+    .cs-rt{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:16px; padding:26px; }
+    .cs-rt h4{ font-family:"Cardo",serif; font-weight:400; font-size:21px; margin:0 0 8px; color:var(--ink); }
+    .cs-rt p{ font-size:15px; line-height:1.55; color:var(--ink-soft); margin:0; }
+    .cs-ai-note{ margin:24px 0 0; font-size:15.5px; line-height:1.6; color:var(--ink-soft); font-style:italic; max-width:46em; }
+    .cs-refl{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:30px 0 0; align-items:stretch; }
+    .cs-refl-card{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:18px; padding:30px 32px; display:flex; flex-direction:column; }
+    .cs-refl-card > h4{ font-family:"Cardo",serif; font-weight:400; font-size:23px; margin:0 0 20px; color:var(--ink); padding-top:0; }
+    .cs-refl-item{ margin:0 0 20px; }
+    .cs-refl-lbl{ font-size:15px; font-weight:700; color:var(--deep); margin:0 0 5px; }
+    .cs-refl-desc{ font-size:14.5px; line-height:1.55; color:var(--ink-soft); margin:0; }
+    .cs-refl-note{ margin:auto 0 0; background:var(--foam); border-radius:14px; padding:14px 18px; font-size:13.5px; line-height:1.5; color:var(--ink); }
+
+    /* case-study footer */
+    .cs-foot{ margin-top:30px; padding:48px 0 88px; border-top:1px solid rgba(102,163,191,.3); }
+    .cs-foot-top{ display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .cs-foot-back, .cs-foot-totop{ font-size:15px; font-weight:500; color:var(--deep); cursor:pointer; }
+    .cs-foot-back:hover, .cs-foot-totop:hover{ color:var(--ink); }
+    .cs-foot-lead{ padding:60px 0 50px; }
+    .cs-foot-lead h2{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(34px,5vw,58px); margin:0; color:var(--ink); }
+    .cs-foot-lead p{ font-size:17px; color:var(--ink-soft); margin:16px 0 20px; max-width:30em; }
+    .cs-foot-email{ display:inline-block; font-size:clamp(17px,1.6vw,20px); color:var(--deep); border-bottom:1px solid rgba(51,104,160,.4); padding-bottom:2px; }
+    .cs-foot-email:hover{ color:var(--ink); border-color:var(--ink); }
+    .cs-foot-eyb{ margin:0 0 18px; }
+    .cs-next-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .cs-next{ display:block; padding:26px 0 0; border-top:1px solid rgba(102,163,191,.34); transition:border-color .3s ease; }
+    .cs-next:hover{ border-color:var(--deep); }
+    .cs-next-img{ aspect-ratio:16/9; border-radius:16px; overflow:hidden; margin:0 0 20px; background:#efeadf; }
+    .cs-next-img img{ width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .6s ease; }
+    .cs-next:hover .cs-next-img img{ transform:scale(1.035); }
+    .cs-next h4{ font-family:"Cardo",serif; font-weight:400; font-size:24px; margin:0 0 10px; color:var(--ink); }
+    .cs-next h4 span{ font-family:"Instrument Sans",sans-serif; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mid); margin-left:10px; }
+    .cs-next p{ font-size:14.5px; line-height:1.55; color:var(--ink-soft); margin:0; }
+    .cs-next:hover h4{ color:var(--deep); }
+
+    @media (max-width:860px){
+      #v-sahakaar .cs-meta{ grid-template-columns:1fr 1fr; gap:20px; }
+      #v-sahakaar .cs-cards3, #v-sahakaar .cs-q3{ grid-template-columns:1fr; }
+      #v-sahakaar .cs-persona{ grid-template-columns:1fr; gap:22px; }
+      #v-sahakaar .cs-ctx{ grid-template-columns:1fr; gap:18px; }
+      #v-sahakaar .cs-defs{ grid-template-columns:1fr; }
+      #v-sahakaar .cs-day{ grid-template-columns:1fr 1fr; }
+      #v-sahakaar .cs-insights, #v-sahakaar .cs-two, #v-sahakaar .cs-next-grid{ grid-template-columns:1fr; }
+      #v-sahakaar .cs-diff{ grid-template-columns:1fr; gap:24px; }
+      #v-sahakaar .cs-optboard{ grid-template-columns:repeat(2,1fr); gap:28px 20px; }
+      #v-sahakaar .cs-iterboard{ grid-template-columns:repeat(3,1fr); gap:28px 20px; }
+      #v-sahakaar .cs-others{ grid-template-columns:1fr 1fr; }
+      #v-sahakaar .cs-ic{ grid-template-columns:1fr; }
+      #v-sahakaar .cs-p2defs{ grid-template-columns:1fr 1fr; gap:22px; }
+      #v-sahakaar .cs-ba{ flex-direction:column; align-items:stretch; }
+      #v-sahakaar .cs-ba .cs-arr{ align-self:center; }
+      #v-sahakaar .cs-mrow, #v-sahakaar .cs-mrow.rev{ grid-template-columns:1fr; gap:24px; }
+      #v-sahakaar .cs-mrow.rev .cs-phone{ order:0; } #v-sahakaar .cs-mrow.rev .cs-mtext{ order:1; }
+      #v-sahakaar .cs-phone img{ max-width:240px; }
+      #v-sahakaar .cs-flow{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      #v-sahakaar .cs-flow img{ min-width:580px; }
+      #v-sahakaar .cs-screens.n4, #v-sahakaar .cs-screens.n5, #v-sahakaar .cs-screens.n7{ grid-template-columns:repeat(3,1fr); }
+    }
+    @media (max-width:560px){ #v-sahakaar .cs-day, #v-sahakaar .cs-others, #v-sahakaar .cs-p2defs, #v-sahakaar .cs-optboard{ grid-template-columns:1fr; } #v-sahakaar .cs-iterboard{ grid-template-columns:repeat(2,1fr); } #v-sahakaar .cs-screens.n4, #v-sahakaar .cs-screens.n5, #v-sahakaar .cs-screens.n7, #v-sahakaar .cs-screens.n2{ grid-template-columns:repeat(2,1fr); } #v-sahakaar .cs-p2head{ flex-direction:column; align-items:flex-start; gap:16px; } }
   </style>
 </head>
 <body>
 <div class="page">
   <nav><div class="navbar">
-    <div class="brand" data-view="home">VANI</div>
+    <div class="brand" data-view="home">VANI<span class="brand-accent">KALYANI</span></div>
     <div class="navlinks">
       <a data-view="home" class="active">Home</a>
       <a data-view="work">Work</a>
@@ -310,15 +613,19 @@
         <span class="textlink" data-view="work">View all work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
       </div>
       <div class="bento">
-        <div class="band"><a class="tile-big reveal" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener"><img class="cover" src="assets/dis-analyse.jpg" alt="DISanalyse"><div class="scrim"></div><div class="tb-content"><span class="tag">UX / Research</span><h3 class="serif">DISanalyse</h3></div></a>
+        <div class="band"><a class="tile-big tile-cover reveal" data-view="sahakaar" href="#" aria-label="Sahakaar, a UX / AI case study: never miss an order, never lose control"><img class="cover cover-anim" src="assets/sahakaar-cover.webp" data-gif="assets/sahakaar-cover.gif" alt="Sahakaar case study cover: never miss an order, never lose control"></a>
           <div class="side"><div class="mini fish-mini reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div>
           <div class="mini kolam-mini reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div>
         </div>
-        <div class="band rev"><a class="tile-big reveal" href="https://www.behance.net/gallery/254971459/The-Flower-Within" target="_blank" rel="noopener"><img class="cover" src="assets/flower-within.jpg" alt="The Flower Within"><div class="scrim"></div><div class="tb-content"><span class="tag">Visual</span><h3 class="serif">The Flower Within</h3></div></a>
+        <div class="band rev"><a class="tile-big reveal" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener"><img class="cover" src="assets/dis-analyse.jpg" alt="DISanalyse"><div class="scrim"></div><div class="tb-content"><span class="tag">UX / Research</span><h3 class="serif">DISanalyse</h3></div></a>
           <div class="side"><div class="mini fish-mini reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div>
           <div class="mini kolam-mini reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div>
         </div>
-        <div class="band"><a class="tile-big reveal" href="https://www.behance.net/gallery/254980515/Mudra-Bharatanatyam-Mudras-Learning-Platform" target="_blank" rel="noopener"><img class="cover" src="assets/mudra.jpg" alt="Mudra"><div class="scrim"></div><div class="tb-content"><span class="tag">Concept</span><h3 class="serif">Mudra</h3></div></a>
+        <div class="band"><a class="tile-big reveal" href="https://www.behance.net/gallery/254971459/The-Flower-Within" target="_blank" rel="noopener"><img class="cover" src="assets/flower-within.jpg" alt="The Flower Within"><div class="scrim"></div><div class="tb-content"><span class="tag">Visual</span><h3 class="serif">The Flower Within</h3></div></a>
+          <div class="side"><div class="mini fish-mini reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div>
+          <div class="mini kolam-mini reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div>
+        </div>
+        <div class="band rev"><a class="tile-big reveal" href="https://www.behance.net/gallery/254980515/Mudra-Bharatanatyam-Mudras-Learning-Platform" target="_blank" rel="noopener"><img class="cover" src="assets/mudra.jpg" alt="Mudra"><div class="scrim"></div><div class="tb-content"><span class="tag">Concept</span><h3 class="serif">Mudra</h3></div></a>
           <div class="side"><div class="mini fish-mini reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div>
           <div class="mini kolam-mini reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div>
         </div>
@@ -344,26 +651,433 @@
   <div class="view" id="v-work">
     <header class="wrap page-hero"><p class="eyebrow">Selected work</p><h1 class="page-title serif">A small pool<br>of my work</h1><p class="page-lede">A few projects where I turned complex ideas into calm, usable products - design that works as well as it looks.</p></header>
     <section class="wrap works">
-      <article class="work"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener"><img src="assets/dis-analyse.jpg" alt="DISanalyse"></a>
+      <article class="work"><div class="work-grid"><a class="collage reveal" data-view="sahakaar" href="#"><img class="cover-anim" src="assets/sahakaar-cover.webp" data-gif="assets/sahakaar-cover.gif" alt="Sahakaar case study cover: never miss an order, never lose control"></a>
+        <div class="wside"><div class="wtile appicon reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div><div class="wtile blank reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div></div>
+        <div class="work-meta reveal"><h3 class="serif">Sahakaar <span class="cat">AI assistant for small businesses</span></h3><p>An AI assistant that runs a small business’s customer chats: drafting replies, tracking orders and organising the day, while the owner keeps control of every price, promise and conversation.</p><a class="proj-link" data-view="sahakaar" href="#">Read the case study <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></article>
+
+      <article class="work rev"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener"><img src="assets/dis-analyse.jpg" alt="DISanalyse"></a>
         <div class="wside"><div class="wtile appicon reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div><div class="wtile blank reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div></div>
         <div class="work-meta reveal"><h3 class="serif">DISanalyse <span class="cat">design for disassembly</span></h3><p> Designed and developed a web-based tool - Disanalyse for product disassembly analysis, integrating interactive 3D modelling, interface mapping, and DEI-driven insights to evaluate disassembly efficiency. </p><a class="proj-link" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener">View on Behance <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></article>
 
-      <article class="work rev"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/247875027/Place-It-Match-It-Educational-Game-Design" target="_blank" rel="noopener"><img src="assets/place-it-match-it.jpg" alt="Place it, Match it"></a>
+      <article class="work"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/247875027/Place-It-Match-It-Educational-Game-Design" target="_blank" rel="noopener"><img src="assets/place-it-match-it.jpg" alt="Place it, Match it"></a>
         <div class="wside"><div class="wtile appicon reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div><div class="wtile blank reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div></div>
         <div class="work-meta reveal"><h3 class="serif">Place it · Match it <span class="cat">educational game design</span></h3><p>An interactive logic-based toy that blends mathematics, biology and play through
 a tactile modular dodecahedron puzzle, enabling children to explore classification through hands-on problem-
 solving.</p><a class="proj-link" href="https://www.behance.net/gallery/247875027/Place-It-Match-It-Educational-Game-Design" target="_blank" rel="noopener">View on Behance <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></article>
 
-      <article class="work"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/254980515/Mudra-Bharatanatyam-Mudras-Learning-Platform" target="_blank" rel="noopener"><img src="assets/mudra.jpg" alt="Mudra"></a>
+      <article class="work rev"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/254980515/Mudra-Bharatanatyam-Mudras-Learning-Platform" target="_blank" rel="noopener"><img src="assets/mudra.jpg" alt="Mudra"></a>
         <div class="wside"><div class="wtile appicon reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div><div class="wtile blank reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div></div>
         <div class="work-meta reveal"><h3 class="serif">Mudra <span class="cat">Bharatanatyam learning platform</span></h3><p>A visual-first learning platform for Bharatanatyam, combining intuitive navigation with hands-on
 practice to make traditional hand gestures easier to learn and remember.</p><a class="proj-link" href="https://www.behance.net/gallery/254980515/Mudra-Bharatanatyam-Mudras-Learning-Platform" target="_blank" rel="noopener">View on Behance <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></article>
 
-      <article class="work rev"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/254971459/The-Flower-Within" target="_blank" rel="noopener"><img src="assets/flower-within.jpg" alt="The Flower Within"></a>
+      <article class="work"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/254971459/The-Flower-Within" target="_blank" rel="noopener"><img src="assets/flower-within.jpg" alt="The Flower Within"></a>
         <div class="wside"><div class="wtile appicon reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div><div class="wtile blank reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div></div>
         <div class="work-meta reveal"><h3 class="serif">The Flower Within <span class="cat">visual &amp; concept</span></h3><p>A personality quiz that connects user responses with personalized floral identities,
 creating an immersive and expressive self discovery experience</p><a class="proj-link" href="https://www.behance.net/gallery/254971459/The-Flower-Within" target="_blank" rel="noopener">View on Behance <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></article>
     </section>
+  </div>
+
+  <!-- ===================== SAHAKAAR CASE STUDY ===================== -->
+  <div class="view" id="v-sahakaar">
+    <aside class="cs-sidenav" aria-label="Case study sections">
+      <a class="cs-navitem active" data-cs="cs-top" href="#"><span class="cs-dot"></span><span class="cs-lbl">Overview</span></a>
+      <a class="cs-navitem" data-cs="cs-context" href="#"><span class="cs-dot"></span><span class="cs-lbl">Context &amp; problem</span></a>
+      <a class="cs-navitem" data-cs="cs-research" href="#"><span class="cs-dot"></span><span class="cs-lbl">Research</span></a>
+      <a class="cs-navitem" data-cs="cs-who" href="#"><span class="cs-dot"></span><span class="cs-lbl">Who it’s for</span></a>
+      <a class="cs-navitem" data-cs="cs-exploring" href="#"><span class="cs-dot"></span><span class="cs-lbl">Exploring the structure</span></a>
+      <a class="cs-navitem" data-cs="cs-decisions" href="#"><span class="cs-dot"></span><span class="cs-lbl">Key decisions</span></a>
+      <a class="cs-navitem" data-cs="cs-product" href="#"><span class="cs-dot"></span><span class="cs-lbl">The product</span></a>
+      <a class="cs-navitem" data-cs="cs-reflection" href="#"><span class="cs-dot"></span><span class="cs-lbl">Reflection</span></a>
+    </aside>
+
+    <div class="cs-main">
+    <!-- HERO -->
+    <header class="wrap cs-hero" id="cs-top">
+      <p class="eyebrow cs-crumb"><span class="textlink" data-view="work">Work</span> / Sahakaar</p>
+      <h1 class="cs-title">Sahakaar</h1>
+      <p class="cs-sub">An AI assistant that runs a small business’s customer chats: drafting replies, tracking orders and organising the day, while the owner keeps control of every price, promise and conversation.</p>
+      <div class="cs-meta">
+        <div><span class="cs-ml">Role</span><span class="cs-mv">Solo · end to end</span></div>
+        <div><span class="cs-ml">Timeline</span><span class="cs-mv">48 hours · 2026</span></div>
+        <div><span class="cs-ml">Type</span><span class="cs-mv">UX case study</span></div>
+        <div><span class="cs-ml">I did</span><span class="cs-mv">Research · IA · AI/UX · UI · Prototype</span></div>
+      </div>
+      <img class="cs-hero-img cover-anim reveal" src="assets/sahakaar-cover.webp" data-gif="assets/sahakaar-cover.gif" alt="Sahakaar — never miss an order, never lose control">
+    </header>
+
+    <!-- IN 30 SECONDS -->
+    <section class="wrap cs-sec">
+      <p class="eyebrow">In 30 seconds</p>
+      <h2 class="sec-title serif">Sahakaar, on one idea</h2>
+      <div class="cs-cards3">
+        <div class="cs-card reveal"><span class="cs-tag">01 · Problem</span><p>Owners lose orders to late replies but won’t hand their customer chats to an AI they can’t control.</p></div>
+        <div class="cs-card reveal"><span class="cs-tag">02 · Insight</span><p>They want help, not autonomy. Trust has to be earned one topic at a time, with proof.</p></div>
+        <div class="cs-card cs-card--sol reveal"><span class="cs-tag">03 · Solution</span><p>A Trust Ladder: the AI starts as a receptionist and unlocks more only with evidence and the owner’s yes.</p></div>
+      </div>
+    </section>
+
+    <!-- 01 CONTEXT & PROBLEM -->
+    <section class="wrap cs-sec" id="cs-context">
+      <div class="cs-secmark"><span class="cs-n">01</span><h2 class="sec-title serif">Context &amp; problem</h2></div>
+      <h3 class="cs-meet serif">Meet Lakshmi</h3>
+      <div class="cs-ctx">
+        <div class="cs-pcard2 reveal">
+          <div class="cs-p2head">
+            <div class="cs-p2av"><img src="assets/sahakaar-persona.png" alt="Lakshmi, a home baker"></div>
+            <div>
+              <p class="cs-p2name serif">Lakshmi</p>
+              <p class="cs-pcard2-role">Home baker · Bangalore · works alone</p>
+            </div>
+          </div>
+          <div class="cs-pcard2-defs">
+            <div><p class="cs-dl">How she works</p><p>Nearly every order arrives on WhatsApp. One phone is her shop counter, inbox and order book. She bakes, replies, delivers and does school pickup herself.</p></div>
+            <div><p class="cs-dl">What she wants</p><p>Never lose an order to a late reply, and keep prices, promises and her name in her own hands.</p></div>
+            <div><p class="cs-dl">What gets in the way</p><p>Messages arrive mid-bake, at pickup and late at night. She sees the value of AI but is hesitant to let it speak for her.</p></div>
+          </div>
+        </div>
+        <div class="cs-hmw2 reveal">
+          <p class="cs-eyb">How might we</p>
+          <p class="cs-hmw2-q serif">Enable a small-business owner to let AI manage customer conversations without losing control of the business or the customers’ trust?</p>
+        </div>
+      </div>
+      <h3 class="cs-lead" style="margin-top:50px;">A day in Lakshmi’s kitchen</h3>
+      <p class="cs-body">Four moments where orders get lost today, and what Sahakaar does in each.</p>
+      <div class="cs-day">
+        <div class="cs-moment-c reveal"><p class="cs-time">9:00 AM</p><p class="cs-when">Mid-bake</p><p class="cs-said">“Do you have the eggless chocolate cake today?”</p><div class="cs-vs"><p class="cs-td"><b>Today:</b> goes unanswered for an hour</p><p class="cs-sk"><b>Sahakaar:</b> instant greeting with today’s menu, in her words</p></div></div>
+        <div class="cs-moment-c reveal"><p class="cs-time">3:30 PM</p><p class="cs-when">School pickup</p><p class="cs-said">“40 cupcakes for Saturday, what’s the price?”</p><div class="cs-vs"><p class="cs-td"><b>Today:</b> reply comes 2 hours late; customer asks elsewhere</p><p class="cs-sk"><b>Sahakaar:</b> drafts the quote. She taps Send at a red light</p></div></div>
+        <div class="cs-moment-c reveal"><p class="cs-time">6:30 PM</p><p class="cs-when">Delivery rush</p><p class="cs-said">“My order was for 5. It’s 6:30. Very disappointed.”</p><div class="cs-vs"><p class="cs-td"><b>Today:</b> complaint sits unread while she drives</p><p class="cs-sk"><b>Sahakaar:</b> complaints always come to her first, never auto-answered</p></div></div>
+        <div class="cs-moment-c reveal"><p class="cs-time">10:30 PM</p><p class="cs-when">Late night</p><p class="cs-said">“A 2 kg photo cake by tomorrow morning? Urgent.”</p><div class="cs-vs"><p class="cs-td"><b>Today:</b> risk of a rushed yes she can’t keep</p><p class="cs-sk"><b>Sahakaar:</b> never promises dates. Holds it for her decision</p></div></div>
+      </div>
+    </section>
+
+    <!-- 02 RESEARCH -->
+    <section class="wrap cs-sec" id="cs-research">
+      <div class="cs-secmark"><span class="cs-n">02</span><h2 class="sec-title serif">Research</h2></div>
+      <p class="cs-lead">They didn’t want an AI that sells for them. They wanted one that never oversteps.</p>
+      <p class="cs-eyb" style="margin-top:44px;">Three questions I set out to answer</p>
+      <div class="cs-q3">
+        <div class="cs-q reveal"><span class="cs-qn serif">1</span><p>How do small-business owners handle customer chats today?</p></div>
+        <div class="cs-q reveal"><span class="cs-qn serif">2</span><p>What would make them trust an AI to help?</p></div>
+        <div class="cs-q reveal"><span class="cs-qn serif">3</span><p>Where must a human always stay in control?</p></div>
+      </div>
+      <p class="cs-eyb" style="margin-top:50px;">From 5 interviews</p>
+      <h3 class="cs-lead">Five owners, one pattern.</h3>
+      <div class="cs-insights">
+        <div class="cs-ins reveal"><div class="cs-ihead"><span class="cs-ie">Insight 01</span><span class="cs-istat">3 of 5</span></div><h4>Business is one of many roles</h4><p>Owners juggle the shop with jobs, chores and family, with little time to manage chats.</p><span class="cs-arrow">→ Do the repetitive work for them</span></div>
+        <div class="cs-ins reveal"><div class="cs-ihead"><span class="cs-ie">Insight 02</span><span class="cs-istat">5 of 5</span></div><h4>Messages slip through the cracks</h4><p>When owners are busy, enquiries get delayed or forgotten.</p><span class="cs-arrow">→ Acknowledge every customer instantly</span></div>
+        <div class="cs-ins reveal"><div class="cs-ihead"><span class="cs-ie">Insight 03</span><span class="cs-istat">3 of 5</span></div><h4>Repeated questions eat the day</h4><p>The same product, price and availability questions, over and over.</p><span class="cs-arrow">→ Let AI answer only unlocked topics</span></div>
+        <div class="cs-ins reveal"><div class="cs-ihead"><span class="cs-ie">Insight 04</span><span class="cs-istat">4 of 5</span></div><h4>They want help, not automation</h4><p>Open to cutting work, firm about keeping control of chats and decisions.</p><span class="cs-arrow">→ Owner approves everything new</span></div>
+      </div>
+      <p class="cs-eyb" style="margin-top:50px;">Competitor analysis</p>
+      <h3 class="cs-lead">Each tool covers half the job.</h3>
+      <div class="cs-tablewrap">
+        <table class="cs-table">
+          <thead><tr><th>Tool</th><th>What they offer</th><th>The gap</th><th>Design opportunity</th></tr></thead>
+          <tbody>
+            <tr><td class="cs-tool"><span class="cs-logo"><img src="assets/logo-whatsapp.png" alt="WhatsApp Business AI"></span><span class="cs-toolname">WhatsApp Business AI</span><small>Messaging</small></td><td>Replies fully on its own: products, pricing, shipping.</td><td class="cs-gap">New; no alert when a wrong message is sent, no order dashboard.</td><td class="cs-opp">One owner-controlled assistant with a safety ladder.</td></tr>
+            <tr><td class="cs-tool"><span class="cs-logo cs-logo2"><img src="assets/logo-aisensy.png" alt="AiSensy"><img src="assets/logo-wati.png" alt="WATI"></span><span class="cs-toolname">AiSensy · WATI</span><small>WhatsApp API</small></td><td>Broadcasts, shared inbox, chatbots.</td><td class="cs-gap">Built for teams; costly and complex for one person.</td><td class="cs-opp">Lightweight, single-owner, order-first.</td></tr>
+            <tr><td class="cs-tool"><span class="cs-logo"><img src="assets/logo-manychat.png" alt="ManyChat"></span><span class="cs-toolname">ManyChat</span><small>IG automation</small></td><td>Instagram DM flows with keyword triggers.</td><td class="cs-gap">Made for marketers, not order-taking; fixed flows.</td><td class="cs-opp">Understands orders, not just keywords.</td></tr>
+            <tr><td class="cs-tool"><span class="cs-logo"><img src="assets/logo-agentforce.png" alt="Salesforce Agentforce"></span><span class="cs-toolname">Salesforce Agentforce</span><small>CRM / service</small></td><td>Free AI across Salesforce: summaries, drafts.</td><td class="cs-gap">Email/CRM-first; no WhatsApp or Instagram.</td><td class="cs-opp">Chat-native, where her customers already are.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cs-diff reveal">
+        <div class="cs-diff-list">
+          <p class="cs-eyb">Sahakaar’s differentiator</p>
+          <ul>
+            <li>Earns trust one topic at a time, with proof</li>
+            <li>Nothing new sends without the owner’s tap</li>
+            <li>Flags its own mistakes in her voice</li>
+            <li>Works beside the paper order book, not instead of it</li>
+            <li>Lives where her customers already are: WhatsApp &amp; Instagram</li>
+          </ul>
+        </div>
+        <div class="cs-diff-quote">
+          <p class="cs-dq">“The person most cautious about AI was the one who builds AI systems for a living.”</p>
+          <p class="cs-dq-label">What the interviews changed</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 WHO IT'S FOR -->
+    <section class="wrap cs-sec" id="cs-who">
+      <div class="cs-secmark"><span class="cs-n">03</span><h2 class="sec-title serif">Who it’s for</h2></div>
+      <p class="cs-lead">Designed around one owner, pressure-tested by five.</p>
+      <div class="cs-persona2 reveal">
+        <div class="cs-p2head">
+          <div class="cs-p2av"><img src="assets/sahakaar-persona.png" alt="Lakshmi, a home baker"></div>
+          <div class="cs-p2id">
+            <p class="cs-p2name serif">Lakshmi</p>
+            <p class="cs-p2role">Home baker · Bangalore · 27 · Primary user</p>
+          </div>
+        </div>
+        <p class="cs-p2quote">“I’ve missed replying to customers when I was busy baking. Most of my orders are birthday cakes, so I work till 11pm.”</p>
+        <div class="cs-p2defs">
+          <div><p class="cs-dl">Responsibilities</p><p>Bake, reply, deliver, do the school run; alone, on one phone.</p></div>
+          <div><p class="cs-dl">Pain points</p><p>No early reminders · repeat questions · a late reply loses the order.</p></div>
+          <div><p class="cs-dl">Needs</p><p>One place for orders &amp; chats · simple AI help · she approves everything.</p></div>
+          <div><p class="cs-dl">Goals</p><p>Never lose an order · keep her prices, promises and name in her hands.</p></div>
+        </div>
+      </div>
+      <p class="cs-eyb" style="margin-top:50px;">Also in the room</p>
+      <h3 class="cs-lead">Four more owners who shaped the limits</h3>
+      <div class="cs-others">
+        <div class="cs-op reveal"><span class="cs-opk">P2</span><h5 class="serif">Sharadha</h5><p class="cs-oprole">Makeup artist</p><p>“I can manage pretty well on my own.” <em>· most AI-resistant</em></p></div>
+        <div class="cs-op reveal"><span class="cs-opk">P3</span><h5 class="serif">Neelima</h5><p class="cs-oprole">Cloth seller</p><p>“I keep a notebook for each variety.” <em>· fully avoids AI</em></p></div>
+        <div class="cs-op reveal"><span class="cs-opk">P4</span><h5 class="serif">Sathish</h5><p class="cs-oprole">Accessories</p><p>“Auto-reply is enough for my business.” <em>· fixed replies</em></p></div>
+        <div class="cs-op reveal"><span class="cs-opk">P5</span><h5 class="serif">Aatmica</h5><p class="cs-oprole">Crochet · AI dev</p><p>“I don’t want AI to do 100% of the talk.” <em>· cautious builder</em></p></div>
+      </div>
+      <p class="cs-eyb" style="margin-top:50px;">Journey · one day, one owner</p>
+      <h3 class="cs-lead">The same day, today vs with Sahakaar</h3>
+      <div class="cs-jtable">
+        <table>
+          <thead>
+            <tr><th class="cs-jrl">Stage</th><th>01 · Mid-bake</th><th>02 · School pickup</th><th>03 · Delivery rush</th><th>04 · Late night</th></tr>
+          </thead>
+          <tbody>
+            <tr class="cs-jr-today"><th class="cs-jrl" scope="row">Today</th><td>Goes unanswered for an hour</td><td>Reply is 2 hours late; they ask elsewhere</td><td>Complaint sits unread while she drives</td><td>Risk of a rushed yes she can’t keep</td></tr>
+            <tr class="cs-jr-sk"><th class="cs-jrl" scope="row">With Sahakaar</th><td>Instant greeting with today’s menu</td><td>Drafts the quote; she taps Send</td><td>Complaints always come to her first</td><td>Never promises dates; holds for her</td></tr>
+            <tr class="cs-jr-feel"><th class="cs-jrl" scope="row">Feeling</th><td><span class="cs-fb">Unprepared</span> <span class="cs-fa">→</span> <span class="cs-fg">Ready</span></td><td><span class="cs-fb">Stressed</span> <span class="cs-fa">→</span> <span class="cs-fg">Clear</span></td><td><span class="cs-fb">Anxious</span> <span class="cs-fa">→</span> <span class="cs-fg">In control</span></td><td><span class="cs-fb">Tired</span> <span class="cs-fa">→</span> <span class="cs-fg">Calm</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04 EXPLORING THE STRUCTURE -->
+    <section class="wrap cs-sec" id="cs-exploring">
+      <div class="cs-secmark"><span class="cs-n">04</span><h2 class="sec-title serif">Exploring the structure</h2></div>
+      <h3 class="cs-lead">How I shaped the Home screen</h3>
+      <p class="cs-body">Home is the first screen Lakshmi opens each day, so it had to surface what needs her before anything else. I sketched five layouts and scored each against two laws: Fitts’s law, how easily her thumb reaches the main action, and Hick’s law, how many equal choices she faces at once.</p>
+      <div class="cs-optboard">
+        <div class="cs-opt reveal">
+          <div class="cs-opt-wire"><img src="assets/slot-h1.png" loading="lazy" alt="Bottom tab bar wireframe sketch"></div>
+          <p class="cs-opt-title"><span class="cs-ol">A ·</span> Bottom tab bar</p>
+          <span class="cs-opt-chosen">Chosen</span>
+          <p class="cs-opt-desc">Tabs she already knows from WhatsApp, one thumb away.</p>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Fitts</span><span class="cs-rbadge good">Good</span></div><p class="cs-rtext">Tabs sit in the thumb zone; one review card on top</p></div>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Hick</span><span class="cs-rbadge good">Good</span></div><p class="cs-rtext">3 tabs, one obvious card on top</p></div>
+        </div>
+        <div class="cs-opt reveal">
+          <div class="cs-opt-wire"><img src="assets/slot-h2.png" loading="lazy" alt="Shortcut tiles wireframe sketch"></div>
+          <p class="cs-opt-title"><span class="cs-ol">B ·</span> Shortcut tiles</p>
+          <p class="cs-opt-desc">Quick to reach, but every tile looks equally urgent.</p>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Fitts</span><span class="cs-rbadge good">Good</span></div><p class="cs-rtext">Big tiles, tabs at the bottom</p></div>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Hick</span><span class="cs-rbadge weak">Weak</span></div><p class="cs-rtext">6 equal tiles, no clear first choice</p></div>
+        </div>
+        <div class="cs-opt reveal">
+          <div class="cs-opt-wire"><img src="assets/slot-h3.png" loading="lazy" alt="Today's to-do feed wireframe sketch"></div>
+          <p class="cs-opt-title"><span class="cs-ol">C ·</span> Today’s to-do feed</p>
+          <p class="cs-opt-desc">Urgent things first, but her day becomes a list of chores.</p>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Fitts</span><span class="cs-rbadge weak">Weak</span></div><p class="cs-rtext">Small buttons on the far edge of each row</p></div>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Hick</span><span class="cs-rbadge mixed">Mixed</span></div><p class="cs-rtext">5 tasks, each with 2 actions</p></div>
+        </div>
+        <div class="cs-opt reveal">
+          <div class="cs-opt-wire"><img src="assets/slot-h4.png" loading="lazy" alt="Ask Sahakaar wireframe sketch"></div>
+          <p class="cs-opt-title"><span class="cs-ol">D ·</span> Ask Sahakaar</p>
+          <p class="cs-opt-desc">Fast if she knows what to ask. Most days she won’t.</p>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Fitts</span><span class="cs-rbadge mixed">Mixed</span></div><p class="cs-rtext">Input box at the top, far from her thumb</p></div>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Hick</span><span class="cs-rbadge weak">Weak</span></div><p class="cs-rtext">An open box: she has to recall what to ask</p></div>
+        </div>
+        <div class="cs-opt reveal">
+          <div class="cs-opt-wire"><img src="assets/slot-h5.png" loading="lazy" alt="Status sections wireframe sketch"></div>
+          <p class="cs-opt-title"><span class="cs-ol">E ·</span> Status sections</p>
+          <p class="cs-opt-desc">Tidy summary, but collapsed sections hide what’s waiting.</p>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Fitts</span><span class="cs-rbadge mixed">Mixed</span></div><p class="cs-rtext">Every section needs an extra tap to open</p></div>
+          <div class="cs-opt-rate"><div class="cs-rhead"><span class="cs-rl">Hick</span><span class="cs-rbadge good">Good</span></div><p class="cs-rtext">Only 4 sections to choose from</p></div>
+        </div>
+      </div>
+      <div class="cs-iters reveal">
+        <p class="cs-eyb">Then: iterations 6–10, and the final sketch</p>
+        <div class="cs-iterboard">
+          <figure class="cs-iter"><div class="cs-opt-wire"><img src="assets/slot-h6.png" loading="lazy" alt="Iteration 6 wireframe"></div><figcaption>06</figcaption></figure>
+          <figure class="cs-iter"><div class="cs-opt-wire"><img src="assets/slot-h7.png" loading="lazy" alt="Iteration 7 wireframe"></div><figcaption>07</figcaption></figure>
+          <figure class="cs-iter"><div class="cs-opt-wire"><img src="assets/slot-h8.png" loading="lazy" alt="Iteration 8 wireframe"></div><figcaption>08</figcaption></figure>
+          <figure class="cs-iter"><div class="cs-opt-wire"><img src="assets/slot-h9.png" loading="lazy" alt="Iteration 9 wireframe"></div><figcaption>09</figcaption></figure>
+          <figure class="cs-iter cs-iter--final"><div class="cs-opt-wire"><img src="assets/slot-h10.png" loading="lazy" alt="Final sketch: mistakes first, then replies"></div><figcaption>Final</figcaption></figure>
+        </div>
+      </div>
+      <div class="cs-decblock reveal">
+        <p class="cs-eyb">Layout · decision</p>
+        <p>The bottom tab bar won on both laws: tabs she already knows from WhatsApp sit in the thumb zone, and a single review card keeps one obvious first choice. Later iterations borrowed the urgent-first idea from the to-do feed, so the card on top always surfaces what needs her today.</p>
+      </div>
+    </section>
+
+    <!-- 05 KEY DECISIONS -->
+    <section class="wrap cs-sec" id="cs-decisions">
+      <div class="cs-secmark"><span class="cs-n">05</span><h2 class="sec-title serif">Key decisions</h2></div>
+      <p class="cs-lead">What I automated, and what I left to her.</p>
+      <p class="cs-principles">Three principles guided every call: ask, don’t assume · impact over automation · her voice, always. The AI only ever suggests; she always approves.</p>
+      <div class="cs-scoping">
+        <p class="cs-eyb">Scoping · decision 00</p>
+        <p>Sahakaar covers chats, orders and schedules. I designed the customer-chat flows end to end first, because a missed chat is the most common way an order is lost. Inventory and payments are phase two.</p>
+      </div>
+
+      <div class="cs-decision reveal">
+        <p class="cs-dn">Decision 01</p>
+        <h4 class="serif">One switch became a Trust Ladder</h4>
+        <div class="cs-ic">
+          <div><p class="cs-icl">Instead of</p><p>A single on/off switch for AI</p></div>
+          <div class="cs-chose"><p class="cs-icl">I chose</p><p>Trust earned one topic at a time, with proof, as a trial she can undo</p></div>
+          <div><p class="cs-icl">Because</p><p>Trust is built gradually: owners won’t hand over everything at once.</p></div>
+          <div class="cs-ba"><div class="cs-chip cs-before"><span class="cs-cl">Before</span>One switch for every chat</div><span class="cs-arr">→</span><div class="cs-chip cs-after"><span class="cs-cl">After</span>One topic, with proof she can check</div></div>
+        </div>
+        <div class="cs-screens n2">
+          <figure class="cs-screen"><img src="assets/d1-1.png" loading="lazy" alt="Phone screen: replying alone starts locked"><figcaption class="cs-scap"><span class="cs-sn">1</span><span class="cs-scap-t"><b>Replying alone starts locked</b></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d1-2.png" loading="lazy" alt="Phone screen: a suggestion with evidence she can check"><figcaption class="cs-scap"><span class="cs-sn">2</span><span class="cs-scap-t"><b>A suggestion, with evidence she can check</b></span></figcaption></figure>
+        </div>
+      </div>
+      <div class="cs-decision reveal">
+        <p class="cs-dn">Decision 02</p>
+        <h4 class="serif">Drafts, never auto-sends</h4>
+        <div class="cs-ic">
+          <div><p class="cs-icl">Instead of</p><p>An AI that replies on its own</p></div>
+          <div class="cs-chose"><p class="cs-icl">I chose</p><p>Nothing new goes out until she taps Send, edits, or replies herself</p></div>
+          <div><p class="cs-icl">Because</p><p>One wrong price or promise can cost a customer and her name.</p></div>
+          <div class="cs-ba"><div class="cs-chip cs-before"><span class="cs-cl">Before</span>AI answers everything itself</div><span class="cs-arr">→</span><div class="cs-chip cs-after"><span class="cs-cl">After</span>A draft that waits for her tap</div></div>
+        </div>
+        <div class="cs-screens n4">
+          <figure class="cs-screen"><img src="assets/d2-1.png" loading="lazy" alt="Phone screen: waiting replies grouped on Home"><figcaption class="cs-scap"><span class="cs-sn">1</span><span class="cs-scap-t"><b>Waiting replies, grouped on Home</b></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d2-2.png" loading="lazy" alt="Phone screen: the question, the draft, and where the price came from"><figcaption class="cs-scap"><span class="cs-sn">2</span><span class="cs-scap-t"><b>The question, the draft, and where the price came from</b></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d2-3.png" loading="lazy" alt="Phone screen: edit by typing or voice"><figcaption class="cs-scap"><span class="cs-sn">3</span><span class="cs-scap-t"><b>Edit by typing or voice</b></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d2-4.png" loading="lazy" alt="Phone screen: sent from her number, next one ready"><figcaption class="cs-scap"><span class="cs-sn">4</span><span class="cs-scap-t"><b>Sent from her number, next one ready</b></span></figcaption></figure>
+        </div>
+      </div>
+      <div class="cs-decision reveal">
+        <p class="cs-dn">Decision 03</p>
+        <h4 class="serif">Mistakes cost the AI, not the customer</h4>
+        <div class="cs-ic">
+          <div><p class="cs-icl">Instead of</p><p>Closing the ticket once it’s fixed</p></div>
+          <div class="cs-chose"><p class="cs-icl">I chose</p><p>Sahakaar flags its own mistake in her voice and steps that topic back</p></div>
+          <div><p class="cs-icl">Because</p><p>Recovery is where trust is won, and no competitor flags its own errors.</p></div>
+          <div class="cs-ba"><div class="cs-chip cs-before"><span class="cs-cl">Before</span>Hide the error, move on</div><span class="cs-arr">→</span><div class="cs-chip cs-after"><span class="cs-cl">After</span>Own it, apologise, step back</div></div>
+        </div>
+        <div class="cs-screens n7">
+          <figure class="cs-screen"><img src="assets/d3-1.png" loading="lazy" alt="Phone screen: update what's left"><figcaption class="cs-scap"><span class="cs-sn">1</span><span class="cs-scap-t"><b>Update what’s left</b><span>A walk-in bought the last cake. She sets it to 0 in Menu.</span></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d3-2.png" loading="lazy" alt="Phone screen: saved, then checked"><figcaption class="cs-scap"><span class="cs-sn">2</span><span class="cs-scap-t"><b>Saved, then checked</b><span>It shows sold out, and Sahakaar re-checks today’s replies.</span></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d3-3.png" loading="lazy" alt="Phone screen: it admits the mistake"><figcaption class="cs-scap"><span class="cs-sn">3</span><span class="cs-scap-t"><b>It admits the mistake</b><span>On Home, in the first person: what it told Meena and the stock that now conflicts.</span></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d3-4.png" loading="lazy" alt="Phone screen: facts vs. guesses"><figcaption class="cs-scap"><span class="cs-sn">4</span><span class="cs-scap-t"><b>Facts vs. guesses</b><span>What it knows, and what it doesn’t: when the cake actually sold.</span></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d3-5.png" loading="lazy" alt="Phone screen: her call"><figcaption class="cs-scap"><span class="cs-sn">5</span><span class="cs-scap-t"><b>Her call</b><span>Approve an editable correction, or handle Meena herself.</span></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d3-6.png" loading="lazy" alt="Phone screen: all fixed"><figcaption class="cs-scap"><span class="cs-sn">6</span><span class="cs-scap-t"><b>All fixed</b><span>The wrong reply and her correction sit together in Meena’s chat.</span></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d3-7.png" loading="lazy" alt="Phone screen: trust steps back"><figcaption class="cs-scap"><span class="cs-sn">7</span><span class="cs-scap-t"><b>Trust steps back</b><span>Only chocolate cake availability returns to drafts. Other topics stay trusted.</span></span></figcaption></figure>
+        </div>
+      </div>
+      <div class="cs-decision reveal">
+        <p class="cs-dn">Decision 04</p>
+        <h4 class="serif">Works beside the paper book</h4>
+        <div class="cs-ic">
+          <div><p class="cs-icl">Instead of</p><p>Replacing her paper order book</p></div>
+          <div class="cs-chose"><p class="cs-icl">I chose</p><p>Pre-fill the order from the chat; she just checks and confirms</p></div>
+          <div><p class="cs-icl">Because</p><p>3 of 4 owners keep a paper book. Sahakaar works with it, not against it.</p></div>
+          <div class="cs-ba"><div class="cs-chip cs-before"><span class="cs-cl">Before</span>Replace the order book</div><span class="cs-arr">→</span><div class="cs-chip cs-after"><span class="cs-cl">After</span>Fill it in from the chat</div></div>
+        </div>
+        <div class="cs-screens n5">
+          <figure class="cs-screen"><img src="assets/d4-1.png" loading="lazy" alt="Phone screen: new order from Home"><figcaption class="cs-scap"><span class="cs-sn">1</span><span class="cs-scap-t"><b>New order from Home</b></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d4-2.png" loading="lazy" alt="Phone screen: pick a chat that looks like an order"><figcaption class="cs-scap"><span class="cs-sn">2</span><span class="cs-scap-t"><b>Pick a chat that looks like an order</b></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d4-3.png" loading="lazy" alt="Phone screen: filled in from Priya's chat"><figcaption class="cs-scap"><span class="cs-sn">3</span><span class="cs-scap-t"><b>Filled in from Priya’s chat</b></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d4-4.png" loading="lazy" alt="Phone screen: check, then confirm on WhatsApp"><figcaption class="cs-scap"><span class="cs-sn">4</span><span class="cs-scap-t"><b>Check, then confirm on WhatsApp</b></span></figcaption></figure>
+          <figure class="cs-screen"><img src="assets/d4-5.png" loading="lazy" alt="Phone screen: saved to her calendar with a reminder"><figcaption class="cs-scap"><span class="cs-sn">5</span><span class="cs-scap-t"><b>Saved to her calendar with a reminder</b></span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 THE PRODUCT -->
+    <section class="wrap cs-sec" id="cs-product">
+      <div class="cs-secmark"><span class="cs-n">06</span><h2 class="sec-title serif">The product</h2></div>
+      <p class="cs-lead">One assistant, from first greeting to confirmed recovery.</p>
+      <p class="cs-body">Follow Lakshmi through a single day; the moments where Sahakaar helps, and the lines it never crosses.</p>
+
+      <div class="cs-mrow reveal">
+        <div class="cs-phone"><img src="assets/pro-1.png" width="439" height="927" loading="lazy" alt="Sahakaar asks to handle menu questions, with evidence"></div>
+        <div class="cs-mtext">
+          <p class="cs-mn">01</p><h4>Earn more freedom</h4>
+          <p class="cs-mlede">When Sahakaar has enough approvals on one topic, it asks to handle it, with the evidence, as a 7-day trial she can undo.</p>
+          <ul class="cs-bullets"><li>Counts from her own approvals, not a hidden score</li><li>One topic moves up; everything else stays at drafts</li><li>Money and promises never move up the ladder</li></ul>
+          <span class="cs-solves">Solves Insight 04 · help, not automation</span>
+        </div>
+      </div>
+      <div class="cs-mrow rev reveal">
+        <div class="cs-phone"><img src="assets/pro-2.png" width="436" height="926" loading="lazy" alt="A drafted reply waiting for the owner's approval"></div>
+        <div class="cs-mtext">
+          <p class="cs-mn">02</p><h4>Drafts for her approval</h4>
+          <p class="cs-mlede">Customers get an instant greeting. Anything new, a price or a custom request, waits as a draft until she taps Send.</p>
+          <ul class="cs-bullets"><li>The question, the draft, and where the price came from</li><li>Edit by typing or voice; every edit teaches her style</li><li>Sent from her own number, next draft ready</li></ul>
+          <span class="cs-solves">Solves Insight 02 · no message left in silence</span>
+        </div>
+      </div>
+      <div class="cs-mrow reveal">
+        <div class="cs-phone"><img src="assets/pro-3.png" width="436" height="926" loading="lazy" alt="Adding an order, pre-filled from the chat"></div>
+        <div class="cs-mtext">
+          <p class="cs-mn">03</p><h4>Add an order</h4>
+          <p class="cs-mlede">Phone and walk-in orders land in the same place. Sahakaar pre-fills the order from a chat; she just checks it.</p>
+          <ul class="cs-bullets"><li>Three ways in: from a chat, by voice, or by typing</li><li>Customer, item, quantity and date filled from the chat</li><li>Saved to her calendar with a baking reminder</li></ul>
+          <span class="cs-solves">Solves Insight 01 · less repetitive work</span>
+        </div>
+      </div>
+      <div class="cs-mrow rev reveal">
+        <div class="cs-phone"><img src="assets/pro-4.png" width="436" height="925" loading="lazy" alt="Sahakaar flags its own mistake on the Home screen"></div>
+        <div class="cs-mtext">
+          <p class="cs-mn">04</p><h4>Error recovery</h4>
+          <p class="cs-mlede">When Sahakaar gets something wrong, it says so first in her voice, and loses that topic’s freedom, not her customer.</p>
+          <ul class="cs-bullets"><li>Pinned on Home, written in the first person</li><li>Shows the real chat and the wrong reply</li><li>That one topic steps back to drafts</li></ul>
+          <span class="cs-solves">Solves the hardest part · trust after a mistake</span>
+        </div>
+      </div>
+      <div class="cs-mrow reveal">
+        <div class="cs-phone"><img src="assets/pro-5.png" width="436" height="926" loading="lazy" alt="Daily and weekly reports of orders and what the assistant did"></div>
+        <div class="cs-mtext">
+          <p class="cs-mn">05</p><h4>Reports</h4>
+          <p class="cs-mlede">Daily and weekly reports show orders, earnings and exactly what the assistant did on her behalf.</p>
+          <ul class="cs-bullets"><li>Her day at a glance, including what Sahakaar answered</li><li>Patterns, not spreadsheets; busiest day stands out</li><li>Missed sales become a one-tap reminder to bake more</li></ul>
+          <span class="cs-solves">Keeps her in control without reading every chat</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 REFLECTION -->
+    <section class="wrap cs-sec" id="cs-reflection">
+      <div class="cs-secmark"><span class="cs-n">07</span><h2 class="sec-title serif">Reflection</h2></div>
+      <p class="cs-lead">What I’d test first, and where AI helped.</p>
+      <div class="cs-refl">
+        <div class="cs-refl-card reveal">
+          <h4 class="serif">What I’d test first</h4>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">Platform integration</p><p class="cs-refl-desc">Can owners connect WhatsApp or Instagram and find Sahakaar on top of their chat? Without it, it’s just an order app.</p></div>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">Error recovery</p><p class="cs-refl-desc">Can an owner spot and correct a wrong AI reply easily? A single error can damage the brand’s name.</p></div>
+        </div>
+        <div class="cs-refl-card reveal">
+          <h4 class="serif">Where I used AI</h4>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">ChatGPT</p><p class="cs-refl-desc">Rephrased interview questions and refined the case-study copy for clarity.</p></div>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">Claude Design</p><p class="cs-refl-desc">Turned my low-fidelity wireframes into high-fidelity prototypes, which I edited and polished.</p></div>
+          <p class="cs-refl-note">AI accelerated content and prototyping; I kept control of the final design decisions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="wrap cs-foot">
+      <div class="cs-foot-top">
+        <a class="cs-foot-back" data-view="work" href="#">← Back to all work</a>
+        <a class="cs-foot-totop cs-totop" href="#">Back to Top ↑</a>
+      </div>
+      <div class="cs-foot-lead">
+        <h2 class="serif">Thanks for reading.</h2>
+        <p>If you want the full walkthrough or the Figma file, I’m always happy to talk.</p>
+        <a class="cs-foot-email" href="mailto:vanikalyanirapellyyy@gmail.com">vanikalyanirapellyyy@gmail.com</a>
+      </div>
+      <p class="cs-eyb cs-foot-eyb">More projects</p>
+      <div class="cs-next-grid">
+        <a class="cs-next" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener">
+          <div class="cs-next-img"><img src="assets/dis-analyse-cover.png" width="625" height="351" loading="lazy" alt="DISanalyse, a web tool for design-for-disassembly analysis"></div>
+          <h4 class="serif">DISanalyse <span>UI/UX · 2026</span></h4>
+          <p>Designed and developed a web based tool for product disassembly analysis, with interactive 3D modelling, interface mapping, and DEI-driven insights to evaluate disassembly efficiency.</p>
+        </a>
+        <a class="cs-next" href="https://www.behance.net/gallery/254980515/Mudra-Bharatanatyam-Mudras-Learning-Platform" target="_blank" rel="noopener">
+          <div class="cs-next-img"><img src="assets/mudra.jpg" width="1200" height="960" loading="lazy" alt="Mudra, a Bharatanatyam hand-gesture learning platform"></div>
+          <h4 class="serif">Mudra <span>UI/UX · 2026</span></h4>
+          <p>A visual-first learning platform for Bharatanatyam, combining intuitive navigation with hands-on practice to make traditional hand gestures easier to learn and remember.</p>
+        </a>
+      </div>
+    </footer>
+    </div><!-- /cs-main -->
   </div>
 
   <!-- ===================== AQUARIUM ===================== -->
@@ -539,6 +1253,19 @@ document.addEventListener('DOMContentLoaded', function(){
         });
       });
 
+      // Cover tiles: static image by default, play the animated version on hover
+      document.querySelectorAll('.cover-anim').forEach(function(img){
+        var gif = img.getAttribute('data-gif'); if(!gif) return;
+        var still = img.getAttribute('src');
+        var host = img.closest('a') || img;
+        var warmed = false;
+        host.addEventListener('mouseenter', function(){
+          if(!warmed){ var pre = new Image(); pre.src = gif; warmed = true; }
+          img.src = gif;
+        });
+        host.addEventListener('mouseleave', function(){ img.src = still; });
+      });
+
       // Hero intro entrance (position only) + kolam fishes spin then face cursor
       var hc = document.querySelector('.hero-copy'); if(hc){ hc.classList.add('enter'); }
 
@@ -586,6 +1313,27 @@ document.addEventListener('DOMContentLoaded', function(){
     }catch(err){}
   
 });
+</script>
+<script>
+(function(){
+  function init(){
+    var view=document.getElementById('v-sahakaar'); if(!view) return;
+    var items=Array.prototype.slice.call(view.querySelectorAll('.cs-navitem'));
+    function go(id){ if(id==='cs-top'){ window.scrollTo({top:0,behavior:'smooth'}); return; } var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+    items.forEach(function(it){ it.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); go(it.getAttribute('data-cs')); }); });
+    var tt=view.querySelector('.cs-totop'); if(tt) tt.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); window.scrollTo({top:0,behavior:'smooth'}); });
+    function spy(){
+      if(!view.classList.contains('active')) return;
+      var cur=items[0];
+      items.forEach(function(it){ var el=document.getElementById(it.getAttribute('data-cs')); if(!el) return; if(el.getBoundingClientRect().top<=150) cur=it; });
+      items.forEach(function(it){ it.classList.toggle('active', it===cur); });
+    }
+    window.addEventListener('scroll',spy,{passive:true});
+    window.addEventListener('resize',spy,{passive:true});
+    spy();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
 </script>
 </body>
 </html>
