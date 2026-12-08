@@ -30,8 +30,8 @@
     /* NAV */
     nav{ position:sticky; top:0; z-index:50; background:rgba(242,239,231,.82); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
     .navbar{ display:flex; align-items:center; justify-content:space-between; padding:18px 40px; max-width:1200px; margin:0 auto; }
-    .brand{ font-family:"Instrument Sans",sans-serif; font-size:22px; font-weight:600; color:#3CAEBB; letter-spacing:.14em; cursor:pointer; }
-    .brand .brand-accent{ color:var(--ink); }
+    .brand{ font-family:"Instrument Sans",sans-serif; font-size:22px; font-weight:600; color:var(--deep); letter-spacing:.14em; cursor:pointer; }
+    .brand .brand-accent{ color:#3CAEBB; }
     .navlinks{ display:flex; gap:30px; align-items:center; font-size:15px; }
     .navlinks a{ color:var(--ink-soft); cursor:pointer; position:relative; }
     .navlinks a::after{ content:""; position:absolute; left:0; right:100%; bottom:-5px; height:1.5px; background:var(--deep); transition:right .3s ease; }
@@ -46,14 +46,14 @@
     .hero{ position:relative; overflow:visible; }
     .hero-inner{ display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; min-height:74vh; padding:44px 0 84px; }
     .kicker{ display:inline-flex; align-items:center; gap:10px; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); }
-    h1.headline{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(34px,4.6vw,62px); line-height:1.06; margin:40px 0 0; color:var(--ink); min-height:1.9em; }
+    h1.headline{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(34px,4.6vw,62px); line-height:1.06; margin:40px 0 0; color:var(--ink); min-height:1.12em; }
     h1.headline em{ color:var(--deep); font-style:italic; }
     /* Word-cycler: the current role dissolves upward as a wave, the next rises in as a wave */
     .rotator{ display:inline-block; color:var(--deep); font-style:italic; white-space:nowrap; }
     .rotator .r-letter{ display:inline-block; will-change:transform,opacity; }
     @keyframes letterOut{ from{ transform:translateY(0); opacity:1; } to{ transform:translateY(-0.7em); opacity:0; } }
     @keyframes letterIn{ from{ transform:translateY(0.8em); opacity:0; } to{ transform:translateY(0); opacity:1; } }
-    .lede{ font-size:clamp(16px,1.3vw,19px); line-height:1.65; color:var(--ink-soft); max-width:30em; margin:26px 0 0; }
+    .lede{ font-size:clamp(16px,1.3vw,19px); line-height:1.65; color:var(--ink-soft); max-width:30em; margin:22px 0 0; }
     .cta-row{ display:flex; gap:16px; margin-top:34px; }
     .hero-copy.enter .kicker{ animation:heroIn .8s .05s ease both; }
     .hero-copy.enter .headline{ animation:heroIn .9s .16s ease both; }
@@ -83,9 +83,9 @@
     .fish-svg .fb{ fill:var(--fc,#3CAEBB); } .fish-svg .fe{ fill:#383838; }
 
     /* ================= HOME: SKILLS ================= */
-    .skills{ position:relative; padding:34px 0; margin:0 0 10px; background:linear-gradient(105deg, var(--deep), var(--mid) 60%, #7fbdd4); overflow:hidden; }
+    .skills{ position:relative; height:160px; padding:0; display:flex; align-items:center; margin:0 0 10px; background:linear-gradient(105deg, var(--deep), var(--mid) 60%, #7fbdd4); overflow:hidden; }
     .skills::before{ content:""; position:absolute; inset:0; background:radial-gradient(120% 140% at 20% -20%, rgba(255,255,255,.28), transparent 55%); pointer-events:none; }
-    .marquee{ position:relative; display:flex; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+    .marquee{ position:relative; display:flex; width:100%; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
     .track{ display:flex; gap:22px; width:max-content; padding:30px 11px; animation:slideL 30s linear infinite; }
     .marquee:hover .track{ animation-play-state:paused; }
     @keyframes slideL{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
@@ -197,6 +197,37 @@
     .skill-pills{ display:flex; flex-wrap:wrap; gap:12px; }
     .skill-pill{ padding:10px 18px; border-radius:999px; font-size:14.5px; color:var(--ink); background:#fff; border:1px solid rgba(102,163,191,.35); transition:all .3s ease; }
     .skill-pill:hover{ background:var(--foam); border-color:var(--mid); }
+    /* ================= ABOUT: hello + doodle reveal ================= */
+    .hello-hero{ padding:56px 0 10px; }
+    .hello-title{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(40px,5.2vw,68px); line-height:1.05; margin:0; color:var(--ink); }
+    .hello-grid{ display:grid; grid-template-columns:minmax(0,560px) minmax(0,640px); justify-content:space-between; gap:40px; align-items:start; padding:24px 0 8px; }
+    .hello-copy{ font-size:18px; line-height:1.75; color:var(--ink-soft); }
+    .hello-copy p{ margin:0 0 28px; }
+    .hello-copy ul{ margin:0 0 28px; padding-left:27px; }
+    .hello-copy .lead-tight{ margin-bottom:0; }
+    .hello-copy .clarity{ margin-bottom:18px; }
+    /* stage = the right-hand area from the Figma frame (640 x 690) */
+    .doodle-stage{ position:relative; width:100%; aspect-ratio:640/690; margin-top:-50px; }
+    .me-card{ position:absolute; left:15.89%; top:17.83%; width:67.19%; aspect-ratio:430/532.5; padding:0; border:0; border-radius:22px; background:var(--mid); cursor:pointer; overflow:hidden; display:flex; flex-direction:column; transform-origin:0 0; transition:transform .8s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; box-shadow:0 16px 40px rgba(51,104,160,.16); z-index:2; font:inherit; }
+    .me-card img{ width:100%; aspect-ratio:430/495; object-fit:cover; border-radius:22px; display:block; }
+    .me-card .me-cap{ flex:1; display:flex; align-items:center; justify-content:center; color:#fff; font-size:20px; font-weight:600; }
+    .me-card .me-cap .open{ display:none; font-weight:400; }
+    .me-card:hover{ box-shadow:0 22px 48px rgba(51,104,160,.26); }
+    .me-card:focus-visible{ outline:2px solid var(--deep); outline-offset:4px; }
+    .doodle-stage.open .me-card{ transform:translate(15.81%,8.32%) scale(.6937); }
+    .doodle-stage.open .me-cap .closed{ display:none; } .doodle-stage.open .me-cap .open{ display:inline; }
+    .doodle{ position:absolute; left:calc(var(--x) / 640 * 100%); top:calc(var(--y) / 690 * 100%); width:calc(var(--w) / 640 * 100%); z-index:3; opacity:0; transform:scale(.4) rotate(-8deg); pointer-events:none; transition:opacity .5s ease, transform .6s cubic-bezier(.3,1.5,.5,1); transition-delay:0s; }
+    .doodle img{ width:100%; height:auto; mix-blend-mode:multiply; transform-origin:50% 60%; }
+    .doodle-stage.open .doodle{ opacity:1; transform:none; pointer-events:auto; transition-delay:calc(.25s + var(--i) * .06s); }
+    .doodle:hover img, .doodle:focus-visible img{ animation:doodleWiggle .7s ease-in-out infinite; }
+    .doodle:focus-visible{ outline:none; }
+    @keyframes doodleWiggle{ 0%,100%{ transform:translateY(0) rotate(0); } 25%{ transform:translateY(-4px) rotate(-5deg); } 75%{ transform:translateY(-2px) rotate(5deg); } }
+    .doodle .tip{ position:absolute; left:50%; bottom:calc(100% + 6px); translate:-50% 4px; white-space:nowrap; padding:6px 12px; border-radius:999px; background:var(--ink); color:#fff; font-size:13px; line-height:1.2; opacity:0; pointer-events:none; transition:opacity .2s ease, translate .2s ease; z-index:5; }
+    .doodle .tip::after{ content:""; position:absolute; left:50%; top:100%; margin-left:-5px; border:5px solid transparent; border-top-color:var(--ink); }
+    .doodle:hover .tip, .doodle:focus-visible .tip{ opacity:1; translate:-50% 0; }
+    .doodle.tip-below .tip{ bottom:auto; top:calc(100% + 6px); }
+    .doodle.tip-below .tip::after{ top:auto; bottom:100%; border-top-color:transparent; border-bottom-color:var(--ink); }
+
 
     /* ================= FOOTER (shared) ================= */
     footer{ position:relative; margin-top:40px; }
@@ -245,6 +276,7 @@
       .garden{ column-count:2; }
       .intro{ grid-template-columns:1fr; gap:24px; } .cv-row{ grid-template-columns:1fr; gap:6px; }
       .about-hero{ grid-template-columns:1fr; gap:24px; } .about-portrait{ margin-left:0; }
+      .hello-grid{ grid-template-columns:1fr; } .doodle-stage{ margin:10px auto 0; max-width:560px; } .doodle .tip{ font-size:12px; }
       .foot-contact{ grid-template-columns:1fr; gap:26px; padding:60px 22px 50px; }
       .wrap{ padding:0 22px; } .navbar{ padding:14px 22px; } .navlinks{ gap:16px; font-size:14px; }
     }
@@ -560,7 +592,7 @@
       <a data-view="home" class="active">Home</a>
       <a data-view="work">Work</a>
       <a data-view="aquarium">Aquarium</a>
-      <a data-view="about">About/cv</a>
+      <a data-view="about">About</a>
     </div>
   </div></nav>
 
@@ -571,7 +603,7 @@
         <div class="hero-copy">
           <span class="kicker">Hi, I’m Vanikalyani</span>
           <h1 class="headline serif"><span class="rotator" aria-label="Product designer, Interaction designer, UX researcher">Product designer</span></h1>
-          <p class="lede">I notice how things connect. Then I design what comes next.</p>
+          <p class="lede">I notice how things connect.<br>Then I design what comes next.</p>
           <div class="cta-row"><a class="btn btn-primary" data-view="work">See my work
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
             <a class="btn btn-ghost" data-view="about">About me</a>
@@ -1114,15 +1146,39 @@ creating an immersive and expressive self discovery experience</p><a class="proj
 
   <!-- ===================== ABOUT / CV ===================== -->
   <div class="view" id="v-about">
-    <header class="wrap page-hero about-hero">
-      <div><p class="eyebrow">About &amp; CV</p><h1 class="page-title serif">A little more<br>about me</h1></div>
-      <div class="portrait about-portrait"><img src="assets/vani-portrait.png" alt="Vanikalyani"></div>
+    <header class="wrap hello-hero">
+      <p class="eyebrow">About</p>
+      <h1 class="hello-title">Hello! I’m Vanikalyani</h1>
     </header>
-    <section class="wrap intro intro-solo">
-      <div>
-        <p>I’m Vanikalyani, a multidisciplinary designer from India, drawn to Indian art and culture and to the calm that good design can bring. I move between product, UI and research, and I care about the quiet details that make an experience feel effortless.</p>
-        <p>I love making things and keeping myself occupied with anything new that excites my mind. Design, for me, is less about decoration and more about clarity: giving people a little more ease in their day.</p>
-        <a class="btn btn-primary" href="#">Download CV (PDF)<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></a>
+    <section class="wrap hello-grid">
+      <div class="hello-copy">
+        <p>I’m a Product Designer with a mechanical engineering background, drawn to building calm, intuitive digital tools and the subtle details that make complex workflows feel effortless.</p>
+        <p>With a Master’s in Design from IIT Guwahati and hands-on project management and engineering experience at L&amp;T, I love translating messy systems into clear, human-centered experiences.</p>
+        <p class="lead-tight">Outside of design, you’ll usually find me:</p>
+        <ul>
+          <li>Chasing sunrises on slow morning walks</li>
+          <li>Folding intricate origami, painting, or redecorating my room</li>
+          <li>Solving Sudoku puzzles while sipping floral tea</li>
+          <li>Deciding which new hobby to pick up next</li>
+        </ul>
+        <p class="clarity">Inspired by Indian art and culture, I believe good design is less about decoration and more about usability.</p>
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1pEMK4oFVpWfo3K-n1TF0xKFuyzleXmC8/view?usp=sharing" target="_blank" rel="noopener">Download CV (PDF)<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></a>
+      </div>
+      <div class="doodle-stage" id="doodleStage">
+        <button class="me-card" type="button" aria-expanded="false" aria-controls="doodleStage" aria-label="Show what I'm like outside design">
+          <img src="assets/about-portrait.jpg" alt="Vanikalyani">
+          <span class="me-cap"><span class="closed">Reveal more &rsaquo;</span><span class="open">This is all I am!</span></span>
+        </button>
+        <span class="doodle tip-below" tabindex="0" style="--x:169.7;--y:9.3;--w:230.3;--i:0"><img src="assets/doodles/clouds.png" alt="Could stare at clouds for hours"><span class="tip" aria-hidden="true">Could stare at clouds for hours</span></span>
+        <span class="doodle tip-below" tabindex="0" style="--x:468;--y:40.3;--w:113.1;--i:1"><img src="assets/doodles/language.png" alt="My language library"><span class="tip" aria-hidden="true">My language library</span></span>
+        <span class="doodle" tabindex="0" style="--x:16.9;--y:87.2;--w:142.4;--i:2"><img src="assets/doodles/poems.png" alt="Oh, I write poems"><span class="tip" aria-hidden="true">Oh, I write poems</span></span>
+        <span class="doodle" tabindex="0" style="--x:509.2;--y:213.2;--w:122.8;--i:3"><img src="assets/doodles/origami.png" alt="Origami sometimes"><span class="tip" aria-hidden="true">Origami sometimes</span></span>
+        <span class="doodle" tabindex="0" style="--x:14.9;--y:256;--w:108.1;--i:4"><img src="assets/doodles/paint.png" alt="And yes, I paint sometimes"><span class="tip" aria-hidden="true">And yes, I paint sometimes</span></span>
+        <span class="doodle" tabindex="0" style="--x:511.5;--y:345.9;--w:97.1;--i:5"><img src="assets/doodles/yoga.png" alt="Yoga lover"><span class="tip" aria-hidden="true">Yoga lover</span></span>
+        <span class="doodle" tabindex="0" style="--x:5.7;--y:402;--w:147.9;--i:6"><img src="assets/doodles/morning.png" alt="Undoubtedly a morning person"><span class="tip" aria-hidden="true">Undoubtedly a morning person</span></span>
+        <span class="doodle" tabindex="0" style="--x:496.6;--y:481.8;--w:66;--i:7"><img src="assets/doodles/guitar.png" alt="I play guitar &amp; ukulele"><span class="tip" aria-hidden="true">I play guitar &amp; ukulele</span></span>
+        <span class="doodle" tabindex="0" style="--x:158;--y:569;--w:104.1;--i:8"><img src="assets/doodles/tea.png" alt="Butterfly pea / hibiscus tea any day!"><span class="tip" aria-hidden="true">Butterfly pea / hibiscus tea any day!</span></span>
+        <span class="doodle" tabindex="0" style="--x:330.7;--y:576;--w:109.1;--i:9"><img src="assets/doodles/sudoku.png" alt="Summertime sudoku"><span class="tip" aria-hidden="true">Summertime sudoku</span></span>
       </div>
     </section>
     <section class="wrap block2">
@@ -1134,13 +1190,6 @@ creating an immersive and expressive self discovery experience</p><a class="proj
         <li>Coordinated 25+ material releases across 15 vendors, resolving bottlenecks to maintain seamless project execution and delivery.</li>
         <li>Drove CDD clearance and resolved project dependencies, ensuring critical technical requirements were met for milestone approvals.</li>
       </ul></div></div>
-    </section>
-    <section class="wrap block2">
-      <h2 class="serif">Education</h2>
-      <div class="cv-row reveal"><div class="when">2025 – Present</div><div><h4>M.Des</h4><div class="org">Indian Institute of Technology, Guwahati · CGPA 9.38 (Current)</div></div></div>
-      <div class="cv-row reveal"><div class="when">2019 – 2023</div><div><h4>B.E</h4><div class="org">College of Engineering, Osmania University, Hyderabad · CGPA 8.56</div></div></div>
-      <div class="cv-row reveal"><div class="when">2019</div><div><h4>Senior Secondary</h4><div class="org">Alphores Junior College, Karimnagar · Percentage: 97.23%</div></div></div>
-      <div class="cv-row reveal"><div class="when">2017</div><div><h4>Secondary</h4><div class="org">Vivekananda Vidyankethan High School, Karimnagar · Percentage: 92.15%</div></div></div>
     </section>
     <section class="wrap block2">
       <h2 class="serif">What I do</h2>
@@ -1228,6 +1277,16 @@ document.addEventListener('DOMContentLoaded', function(){
       document.querySelectorAll('[data-view]').forEach(function(el){
         el.addEventListener('click', function(e){ e.preventDefault(); showView(el.getAttribute('data-view')); });
       });
+
+      // About: click the portrait to reveal the hobby doodles (click again to tuck them away)
+      var stage = document.getElementById('doodleStage');
+      if(stage){
+        var card = stage.querySelector('.me-card');
+        card.addEventListener('click', function(){
+          var open = stage.classList.toggle('open');
+          card.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
 
       // Sub-page "back home" fish: swims off, then loads the home view
       var bh = document.getElementById('backHome');
