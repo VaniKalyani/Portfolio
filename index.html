@@ -197,6 +197,7 @@
     .skill-pills{ display:flex; flex-wrap:wrap; gap:12px; }
     .skill-pill{ padding:10px 18px; border-radius:999px; font-size:14.5px; color:var(--ink); background:#fff; border:1px solid rgba(102,163,191,.35); transition:all .3s ease; }
     .skill-pill:hover{ background:var(--foam); border-color:var(--mid); }
+
     /* ================= ABOUT: hello + doodle reveal ================= */
     .hello-hero{ padding:56px 0 10px; }
     .hello-title{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(40px,5.2vw,68px); line-height:1.05; margin:0; color:var(--ink); }
@@ -227,7 +228,6 @@
     .doodle:hover .tip, .doodle:focus-visible .tip{ opacity:1; translate:-50% 0; }
     .doodle.tip-below .tip{ bottom:auto; top:calc(100% + 6px); }
     .doodle.tip-below .tip::after{ top:auto; bottom:100%; border-top-color:transparent; border-bottom-color:var(--ink); }
-
 
     /* ================= FOOTER (shared) ================= */
     footer{ position:relative; margin-top:40px; }
@@ -283,21 +283,21 @@
     @media (max-width:560px){ .garden{ column-count:1; } }
     @media (prefers-reduced-motion:reduce){ *{ animation-duration:.001s !important; animation-iteration-count:1 !important; } .reveal,.g-item{ opacity:1; transform:none; translate:0 0; filter:none; } }
 
-    /* ================= SAHAKAAR CASE STUDY (#v-sahakaar) ================= */
-    #v-sahakaar{ --navy:#293681; --sky:#95CCDD; }
+    /* ================= SAHAKAAR CASE STUDY (:is(#v-sahakaar,#v-disanalyse)) ================= */
+    :is(#v-sahakaar,#v-disanalyse){ --navy:#293681; --sky:#95CCDD; }
     .cs-main{ min-width:0; }
-    #v-sahakaar .wrap{ max-width:1020px; }
-    #v-sahakaar [id]{ scroll-margin-top:92px; }
+    :is(#v-sahakaar,#v-disanalyse) .wrap{ max-width:1020px; }
+    :is(#v-sahakaar,#v-disanalyse) [id]{ scroll-margin-top:92px; }
 
     /* sticky side nav (scroll-spy) */
-    #v-sahakaar{ --mid:#4E9CB8; --cs-card:#FBF9F3; --cs-bd:rgba(41,54,129,.08); }
+    :is(#v-sahakaar,#v-disanalyse){ --mid:#4E9CB8; --cs-card:#FBF9F3; --cs-bd:rgba(41,54,129,.08); }
     .cs-sidenav{ display:none; }
     @media (min-width:1200px){
-      #v-sahakaar.active{ display:grid; grid-template-columns:196px minmax(0,1040px); justify-content:center; column-gap:44px; align-items:start; }
-      #v-sahakaar .cs-sidenav{ display:flex; flex-direction:column; gap:15px; position:sticky; top:108px; padding-top:40px; }
-      #v-sahakaar .cs-main{ grid-column:2; }
-      #v-sahakaar .wrap{ padding:0 10px; max-width:none; }
-      #v-sahakaar .cs-sec{ padding:72px 10px; }
+      :is(#v-sahakaar,#v-disanalyse).active{ display:grid; grid-template-columns:196px minmax(0,1040px); justify-content:center; column-gap:44px; align-items:start; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-sidenav{ display:flex; flex-direction:column; gap:15px; position:sticky; top:108px; padding-top:40px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-main{ grid-column:2; }
+      :is(#v-sahakaar,#v-disanalyse) .wrap{ padding:0 10px; max-width:none; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-sec{ padding:72px 10px; }
     }
     .cs-navitem{ display:flex; align-items:center; gap:13px; cursor:pointer; color:var(--ink-soft); }
     .cs-navitem .cs-dot{ width:9px; height:9px; border-radius:50%; border:1.5px solid var(--mid); flex:0 0 auto; transition:all .25s ease; }
@@ -324,11 +324,11 @@
     .cs-eyb{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--mid); margin:0 0 10px; }
 
     /* >=20px breathing room above every heading and kicker */
-    #v-sahakaar h1, #v-sahakaar h2, #v-sahakaar h3, #v-sahakaar h4, #v-sahakaar h5,
-    #v-sahakaar .eyebrow, #v-sahakaar .cs-eyb{ padding-top:20px; }
-    #v-sahakaar .cs-secmark h2{ padding-top:0; }
-    #v-sahakaar .cs-eyb + .cs-lead, #v-sahakaar .eyebrow + .sec-title{ padding-top:0; }
-    #v-sahakaar .cs-op h5{ padding-top:0; }
+    :is(#v-sahakaar,#v-disanalyse) h1, :is(#v-sahakaar,#v-disanalyse) h2, :is(#v-sahakaar,#v-disanalyse) h3, :is(#v-sahakaar,#v-disanalyse) h4, :is(#v-sahakaar,#v-disanalyse) h5,
+    :is(#v-sahakaar,#v-disanalyse) .eyebrow, :is(#v-sahakaar,#v-disanalyse) .cs-eyb{ padding-top:20px; }
+    :is(#v-sahakaar,#v-disanalyse) .cs-secmark h2{ padding-top:0; }
+    :is(#v-sahakaar,#v-disanalyse) .cs-eyb + .cs-lead, :is(#v-sahakaar,#v-disanalyse) .eyebrow + .sec-title{ padding-top:0; }
+    :is(#v-sahakaar,#v-disanalyse) .cs-op h5{ padding-top:0; }
 
     .cs-cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:34px 0 0; }
     .cs-card{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:16px; padding:28px 26px; box-shadow:0 6px 20px rgba(41,54,129,.05); }
@@ -559,30 +559,149 @@
     .cs-next:hover h4{ color:var(--deep); }
 
     @media (max-width:860px){
-      #v-sahakaar .cs-meta{ grid-template-columns:1fr 1fr; gap:20px; }
-      #v-sahakaar .cs-cards3, #v-sahakaar .cs-q3{ grid-template-columns:1fr; }
-      #v-sahakaar .cs-persona{ grid-template-columns:1fr; gap:22px; }
-      #v-sahakaar .cs-ctx{ grid-template-columns:1fr; gap:18px; }
-      #v-sahakaar .cs-defs{ grid-template-columns:1fr; }
-      #v-sahakaar .cs-day{ grid-template-columns:1fr 1fr; }
-      #v-sahakaar .cs-insights, #v-sahakaar .cs-two, #v-sahakaar .cs-next-grid{ grid-template-columns:1fr; }
-      #v-sahakaar .cs-diff{ grid-template-columns:1fr; gap:24px; }
-      #v-sahakaar .cs-optboard{ grid-template-columns:repeat(2,1fr); gap:28px 20px; }
-      #v-sahakaar .cs-iterboard{ grid-template-columns:repeat(3,1fr); gap:28px 20px; }
-      #v-sahakaar .cs-others{ grid-template-columns:1fr 1fr; }
-      #v-sahakaar .cs-ic{ grid-template-columns:1fr; }
-      #v-sahakaar .cs-p2defs{ grid-template-columns:1fr 1fr; gap:22px; }
-      #v-sahakaar .cs-ba{ flex-direction:column; align-items:stretch; }
-      #v-sahakaar .cs-ba .cs-arr{ align-self:center; }
-      #v-sahakaar .cs-mrow, #v-sahakaar .cs-mrow.rev{ grid-template-columns:1fr; gap:24px; }
-      #v-sahakaar .cs-mrow.rev .cs-phone{ order:0; } #v-sahakaar .cs-mrow.rev .cs-mtext{ order:1; }
-      #v-sahakaar .cs-phone img{ max-width:240px; }
-      #v-sahakaar .cs-flow{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
-      #v-sahakaar .cs-flow img{ min-width:580px; }
-      #v-sahakaar .cs-screens.n4, #v-sahakaar .cs-screens.n5, #v-sahakaar .cs-screens.n7{ grid-template-columns:repeat(3,1fr); }
+      :is(#v-sahakaar,#v-disanalyse) .cs-meta{ grid-template-columns:1fr 1fr; gap:20px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-cards3, :is(#v-sahakaar,#v-disanalyse) .cs-q3{ grid-template-columns:1fr; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-persona{ grid-template-columns:1fr; gap:22px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-ctx{ grid-template-columns:1fr; gap:18px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-defs{ grid-template-columns:1fr; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-day{ grid-template-columns:1fr 1fr; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-insights, :is(#v-sahakaar,#v-disanalyse) .cs-two, :is(#v-sahakaar,#v-disanalyse) .cs-next-grid{ grid-template-columns:1fr; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-diff{ grid-template-columns:1fr; gap:24px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-optboard{ grid-template-columns:repeat(2,1fr); gap:28px 20px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-iterboard{ grid-template-columns:repeat(3,1fr); gap:28px 20px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-others{ grid-template-columns:1fr 1fr; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-ic{ grid-template-columns:1fr; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-p2defs{ grid-template-columns:1fr 1fr; gap:22px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-ba{ flex-direction:column; align-items:stretch; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-ba .cs-arr{ align-self:center; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-mrow, :is(#v-sahakaar,#v-disanalyse) .cs-mrow.rev{ grid-template-columns:1fr; gap:24px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-mrow.rev .cs-phone{ order:0; } :is(#v-sahakaar,#v-disanalyse) .cs-mrow.rev .cs-mtext{ order:1; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-phone img{ max-width:240px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-flow{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-flow img{ min-width:580px; }
+      :is(#v-sahakaar,#v-disanalyse) .cs-screens.n4, :is(#v-sahakaar,#v-disanalyse) .cs-screens.n5, :is(#v-sahakaar,#v-disanalyse) .cs-screens.n7{ grid-template-columns:repeat(3,1fr); }
     }
-    @media (max-width:560px){ #v-sahakaar .cs-day, #v-sahakaar .cs-others, #v-sahakaar .cs-p2defs, #v-sahakaar .cs-optboard{ grid-template-columns:1fr; } #v-sahakaar .cs-iterboard{ grid-template-columns:repeat(2,1fr); } #v-sahakaar .cs-screens.n4, #v-sahakaar .cs-screens.n5, #v-sahakaar .cs-screens.n7, #v-sahakaar .cs-screens.n2{ grid-template-columns:repeat(2,1fr); } #v-sahakaar .cs-p2head{ flex-direction:column; align-items:flex-start; gap:16px; } }
-  </style>
+    @media (max-width:560px){ :is(#v-sahakaar,#v-disanalyse) .cs-day, :is(#v-sahakaar,#v-disanalyse) .cs-others, :is(#v-sahakaar,#v-disanalyse) .cs-p2defs, :is(#v-sahakaar,#v-disanalyse) .cs-optboard{ grid-template-columns:1fr; } :is(#v-sahakaar,#v-disanalyse) .cs-iterboard{ grid-template-columns:repeat(2,1fr); } :is(#v-sahakaar,#v-disanalyse) .cs-screens.n4, :is(#v-sahakaar,#v-disanalyse) .cs-screens.n5, :is(#v-sahakaar,#v-disanalyse) .cs-screens.n7, :is(#v-sahakaar,#v-disanalyse) .cs-screens.n2{ grid-template-columns:repeat(2,1fr); } :is(#v-sahakaar,#v-disanalyse) .cs-p2head{ flex-direction:column; align-items:flex-start; gap:16px; } }
+  
+    /* ================= DISANALYSE CASE STUDY (#v-disanalyse) ================= */
+    #v-disanalyse .da-meta{ grid-template-columns:repeat(5,1fr); }
+    .da-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:34px 0 0; }
+    .da-stat{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:16px; padding:24px 22px; }
+    .da-stat .da-num{ font-size:clamp(34px,4vw,48px); line-height:1; color:var(--deep); margin:0 0 12px; }
+    .da-stat p:not(.da-num){ font-size:14.5px; line-height:1.5; color:var(--ink-soft); margin:0; }
+    .da-cmp td{ text-align:left; }
+    .da-cmp td.cs-tool{ width:200px; }
+    .da-cmp td.cs-tool .cs-logo img{ height:30px; border-radius:6px; background:#fff; }
+    .da-cmp td.cs-tool .cs-logo img[src*="solidworks"]{ height:16px; background:none; border-radius:0; }
+    .da-cmp td.cs-tool .cs-logo img[src*="disanalyse"]{ background:none; }
+    .da-cmp td.da-yes{ color:var(--mid); font-weight:700; font-size:17px; }
+    .da-cmp td.da-no{ color:rgba(58,90,116,.45); }
+    .da-cmp td.da-part{ color:#B07A2A; font-weight:600; }
+    .da-cmp tr.da-us td{ background:#E3F3F6; color:var(--ink); }
+    .da-cmp tr.da-us td.da-yes{ color:var(--deep); }
+
+    .da-users{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:32px 0 0; }
+    .da-user{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:18px; padding:28px; box-shadow:0 6px 20px rgba(41,54,129,.05); }
+    .da-uicon{ width:78px; height:72px; margin:0 0 6px; }
+    .da-uicon img{ width:100%; height:100%; object-fit:contain; opacity:.85; border-radius:12px; }
+    .da-user h4{ font-family:"Cardo",serif; font-weight:400; font-size:24px; margin:0 0 4px; color:var(--ink); }
+    .da-user .cs-dl{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); font-weight:600; margin:18px 0 6px; }
+    .da-user p:not(.cs-dl){ font-size:15px; line-height:1.55; color:var(--ink-soft); margin:0; }
+    .da-user p.da-pain{ color:#BB4A3A; }
+    #v-disanalyse .da-three{ grid-template-columns:repeat(3,1fr); }
+
+    .da-methods{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:32px 0 0; }
+    .da-method{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:20px; padding:32px; box-shadow:0 6px 20px rgba(41,54,129,.05); }
+    .da-mabbr{ font-size:46px; line-height:1; color:var(--deep); margin:0; }
+    .da-mname{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); font-weight:600; margin:8px 0 0; }
+    .da-mdesc{ font-size:15.5px; line-height:1.55; color:var(--ink-soft); margin:16px 0 0; }
+    .da-formula{ display:inline-block; margin:18px 0 0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:15px; color:#fff; background:#293681; padding:9px 16px; border-radius:10px; }
+    .da-params{ display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0; }
+    .da-params span{ font-size:13px; color:var(--ink); background:#fff; border:1px solid var(--cs-bd); padding:5px 12px; border-radius:999px; }
+    .da-src{ font-size:12.5px; color:var(--mid); margin:18px 0 0; line-height:1.45; }
+
+    .da-shots{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:32px 0 0; }
+    .da-shots figure{ margin:0; }
+    .da-shots img{ width:100%; aspect-ratio:16/10; object-fit:cover; object-position:center top; border-radius:14px; border:1px solid var(--cs-bd); display:block; background:#1b1d22; }
+    .da-shots figcaption{ font-size:13px; color:var(--ink-soft); margin:10px 0 0; }
+    .da-heur td.cs-tool{ width:190px; }
+    .da-sev{ display:inline-block; white-space:nowrap; font-size:12px; font-weight:600; padding:3px 11px; border-radius:999px; }
+    .da-sev.major{ background:#F6DED8; color:#A3402F; }
+    .da-sev.minor{ background:#EFEADF; color:var(--ink-soft); }
+
+    .da-moscow{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:32px 0 0; }
+    .da-mcol{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:16px; padding:24px 22px; border-top:4px solid var(--mid); }
+    .da-mcol.da-m{ border-top-color:var(--deep); } .da-mcol.da-s{ border-top-color:var(--mid); } .da-mcol.da-c{ border-top-color:#95CCDD; } .da-mcol.da-w{ border-top-color:#CFC8B8; }
+    .da-mk{ font-size:38px; line-height:1; color:var(--ink); margin:0; }
+    .da-mt{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); font-weight:600; margin:8px 0 14px; }
+    .da-mcol ul{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+    .da-mcol li{ position:relative; padding-left:18px; font-size:14.5px; line-height:1.45; color:var(--ink-soft); }
+    .da-mcol li::before{ content:""; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:50%; background:var(--mid); }
+    .da-mcol li.da-promoted{ color:var(--ink); font-weight:600; }
+    .da-mcol li.da-promoted::after{ content:" ↑ promoted"; font-weight:600; font-size:11px; letter-spacing:.04em; color:var(--deep); }
+    .da-w li{ color:rgba(58,90,116,.7); }
+
+    .da-flowimg{ margin:30px 0 0; background:#16181c; border-radius:16px; padding:14px 18px; overflow:hidden; }
+    .da-flowimg img{ width:100%; height:auto; display:block; }
+    .da-steps5{ display:grid; grid-template-columns:repeat(5,1fr); gap:18px; margin:22px 0 0; }
+    .da-sn{ font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); margin:0; }
+    .da-steps5 h4{ font-family:"Cardo",serif; font-weight:400; font-size:22px; margin:6px 0 8px; color:var(--ink); }
+    .da-steps5 p:not(.da-sn){ font-size:14px; line-height:1.5; color:var(--ink-soft); margin:0; }
+
+    .da-options{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:32px 0 0; align-items:stretch; }
+    .da-opt{ background:var(--cs-card); border:1px solid var(--cs-bd); border-radius:18px; padding:28px 26px; }
+    .da-opt--chosen{ background:#fff; border:1.5px solid var(--mid); box-shadow:0 14px 34px rgba(41,54,129,.10); }
+    .da-ol{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); font-weight:600; margin:0; }
+    .da-ol .cs-opt-chosen{ margin:0; letter-spacing:.04em; }
+    .da-opt h4{ font-family:"Cardo",serif; font-weight:400; font-size:24px; margin:10px 0 8px; color:var(--ink); }
+    .da-od{ font-size:15px; line-height:1.55; color:var(--ink-soft); margin:0 0 16px; }
+    .da-pro, .da-con{ font-size:14px; line-height:1.5; margin:10px 0 0; padding:10px 14px; border-radius:12px; }
+    .da-pro{ background:var(--foam); color:var(--ink); } .da-con{ background:#EFEADF; color:var(--ink-soft); }
+    .da-pro b, .da-con b{ font-weight:700; margin-right:4px; }
+    #v-disanalyse code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; background:rgba(41,54,129,.07); color:var(--ink); padding:2px 7px; border-radius:6px; }
+    .da-code{ margin:30px 0 0; background:#293681; border-radius:18px; padding:26px 32px; }
+    .da-code .cs-eyb{ color:#95CCDD; padding-top:0 !important; }
+    .da-code p:not(.cs-eyb){ font-size:16px; color:#fff; margin:10px 0 0; }
+    #v-disanalyse .da-code code{ background:rgba(255,255,255,.12); color:#fff; }
+    .da-code span{ color:#95CCDD; margin-left:8px; }
+
+    .da-iters{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin:32px 0 0; }
+    .da-iters figure{ margin:0; }
+    .da-iters img{ width:100%; aspect-ratio:261/186; object-fit:cover; border-radius:14px; display:block; background:#1b1d22; box-shadow:0 10px 24px rgba(41,54,129,.14); }
+    .da-iters figcaption{ font-size:13.5px; line-height:1.5; color:var(--ink-soft); margin:14px 0 0; }
+    .da-iters figcaption .da-sn{ display:block; }
+    .da-iters figcaption b{ display:block; font-family:"Cardo",serif; font-weight:400; font-size:19px; color:var(--ink); margin:4px 0 6px; }
+
+    .da-final{ margin:44px 0 0; }
+    .da-final > img, .da-gifhost img{ width:100%; height:auto; display:block; border-radius:18px; box-shadow:0 22px 54px rgba(41,54,129,.18); background:#111; }
+    .da-ftext{ display:grid; grid-template-columns:150px 1fr; column-gap:32px; margin:22px 0 0; align-items:start; }
+    .da-ftext .cs-mn{ grid-row:1 / span 3; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); margin:6px 0 0; }
+    .da-ftext h4{ font-family:"Cardo",serif; font-weight:400; font-size:clamp(22px,2.4vw,28px); margin:0 0 8px; color:var(--ink); padding-top:0 !important; }
+    .da-ftext p:not(.cs-mn){ font-size:16px; line-height:1.6; color:var(--ink-soft); margin:0; max-width:46em; }
+    .da-ftext .cs-solves{ justify-self:start; margin-top:14px; }
+
+    #v-disanalyse .da-testmeta{ margin:30px 0 0; }
+    .da-who{ display:block; font-size:13px; color:var(--mid); margin-top:4px; }
+    .da-issues .cs-decision{ margin-top:26px; padding-top:26px; }
+    .da-issues .cs-decision h4{ margin-bottom:6px; }
+
+    .da-out .cs-card{ display:flex; flex-direction:column; }
+    .da-outimg{ width:100%; margin:18px 0 0; border-radius:12px; display:block; }
+    .da-next{ display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 0; }
+    .da-next span{ font-size:14px; color:var(--ink); background:var(--cs-card); border:1px solid var(--cs-bd); padding:8px 16px; border-radius:999px; }
+    .da-live{ margin-top:30px; font-weight:600; }
+    .da-live:hover{ background:var(--deep); color:#fff; }
+
+    @media (max-width:860px){
+      #v-disanalyse .da-meta{ grid-template-columns:1fr 1fr; }
+      .da-stats, .da-moscow, .da-iters{ grid-template-columns:1fr 1fr; }
+      .da-users, #v-disanalyse .da-three, .da-methods, .da-options, .da-shots{ grid-template-columns:1fr; }
+      .da-steps5{ grid-template-columns:1fr 1fr; }
+      .da-ftext{ grid-template-columns:1fr; }
+      .da-ftext .cs-mn{ grid-row:auto; margin:0 0 6px; }
+    }
+    @media (max-width:560px){ .da-stats, .da-moscow, .da-iters, .da-steps5{ grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
 <div class="page">
@@ -649,7 +768,7 @@
           <div class="side"><div class="mini fish-mini reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div>
           <div class="mini kolam-mini reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div>
         </div>
-        <div class="band rev"><a class="tile-big reveal" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener"><img class="cover" src="assets/dis-analyse.jpg" alt="DISanalyse"><div class="scrim"></div><div class="tb-content"><span class="tag">UX / Research</span><h3 class="serif">DISanalyse</h3></div></a>
+        <div class="band rev"><a class="tile-big reveal" data-view="disanalyse" href="#"><img class="cover" src="assets/dis-analyse.jpg" alt="DISanalyse"><div class="scrim"></div><div class="tb-content"><span class="tag">UX / Research</span><h3 class="serif">DISanalyse</h3></div></a>
           <div class="side"><div class="mini fish-mini reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div>
           <div class="mini kolam-mini reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div>
         </div>
@@ -687,9 +806,9 @@
         <div class="wside"><div class="wtile appicon reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div><div class="wtile blank reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div></div>
         <div class="work-meta reveal"><h3 class="serif">Sahakaar <span class="cat">AI assistant for small businesses</span></h3><p>An AI assistant that runs a small business’s customer chats: drafting replies, tracking orders and organising the day, while the owner keeps control of every price, promise and conversation.</p><a class="proj-link" data-view="sahakaar" href="#">Read the case study <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></article>
 
-      <article class="work rev"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener"><img src="assets/dis-analyse.jpg" alt="DISanalyse"></a>
+      <article class="work rev"><div class="work-grid"><a class="collage reveal" data-view="disanalyse" href="#"><img src="assets/dis-analyse.jpg" alt="DISanalyse"></a>
         <div class="wside"><div class="wtile appicon reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div><div class="wtile blank reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div></div>
-        <div class="work-meta reveal"><h3 class="serif">DISanalyse <span class="cat">design for disassembly</span></h3><p> Designed and developed a web-based tool - Disanalyse for product disassembly analysis, integrating interactive 3D modelling, interface mapping, and DEI-driven insights to evaluate disassembly efficiency. </p><a class="proj-link" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener">View on Behance <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></article>
+        <div class="work-meta reveal"><h3 class="serif">DISanalyse <span class="cat">design for disassembly</span></h3><p> Designed and developed a web-based tool - Disanalyse for product disassembly analysis, integrating interactive 3D modelling, interface mapping, and DEI-driven insights to evaluate disassembly efficiency. </p><a class="proj-link" data-view="disanalyse" href="#">Read the case study <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></article>
 
       <article class="work"><div class="work-grid"><a class="collage reveal" href="https://www.behance.net/gallery/247875027/Place-It-Match-It-Educational-Game-Design" target="_blank" rel="noopener"><img src="assets/place-it-match-it.jpg" alt="Place it, Match it"></a>
         <div class="wside"><div class="wtile appicon reveal"><svg class="fish-svg" viewBox="0 0 204 145" xmlns="http://www.w3.org/2000/svg" style="--fc:#C8EEF2"><path class="fb" d="M202.763 0C203.656 3.02 203.067 31.8981 203.04 36.9481L202.213 144.554L166.797 110.286C157.534 101.242 147.497 91.0481 137.866 82.5356C130.582 89.5168 123.342 96.5419 116.145 103.611C102.562 117.117 92.2291 129.298 72.1122 132.879C53.8516 136.129 38.889 131.617 24.004 121.236C22.6115 120.086 21.2466 118.904 19.9103 117.686C7.27031 106.217 0.625311 90.8356 0.0415605 73.8793C-0.561564 57.5544 5.42031 41.6669 16.6428 29.795C27.5847 18.4406 42.5478 11.8369 58.3109 11.4062C84.6597 10.8475 96.8778 22.85 114.21 39.7731C122.093 47.5106 130.022 55.1981 137.997 62.8481C159.43 41.7356 181.019 20.7881 202.763 0Z"></path><path class="fe" d="M58.3656 63.0107C62.0388 62.0482 65.9463 63.142 68.5825 65.8732C71.2194 68.6107 72.1738 72.5545 71.0781 76.1857C69.9831 79.8232 67.0088 82.5857 63.3013 83.4107C57.7181 84.6482 52.1713 81.1857 50.8263 75.6295C49.4819 70.0732 52.8338 64.4607 58.3656 63.0107Z"></path></svg></div><div class="wtile blank reveal"><img class="km-img" src="assets/group-16-mtwuj406-8n3z.webp" alt="kolam pattern"></div></div></div>
@@ -1097,10 +1216,383 @@ creating an immersive and expressive self discovery experience</p><a class="proj
       </div>
       <p class="cs-eyb cs-foot-eyb">More projects</p>
       <div class="cs-next-grid">
-        <a class="cs-next" href="https://www.behance.net/gallery/248673775/Disanalyse-Design-for-Disassembly" target="_blank" rel="noopener">
+        <a class="cs-next" data-view="disanalyse" href="#">
           <div class="cs-next-img"><img src="assets/dis-analyse-cover.png" width="625" height="351" loading="lazy" alt="DISanalyse, a web tool for design-for-disassembly analysis"></div>
           <h4 class="serif">DISanalyse <span>UI/UX · 2026</span></h4>
           <p>Designed and developed a web based tool for product disassembly analysis, with interactive 3D modelling, interface mapping, and DEI-driven insights to evaluate disassembly efficiency.</p>
+        </a>
+        <a class="cs-next" href="https://www.behance.net/gallery/254980515/Mudra-Bharatanatyam-Mudras-Learning-Platform" target="_blank" rel="noopener">
+          <div class="cs-next-img"><img src="assets/mudra.jpg" width="1200" height="960" loading="lazy" alt="Mudra, a Bharatanatyam hand-gesture learning platform"></div>
+          <h4 class="serif">Mudra <span>UI/UX · 2026</span></h4>
+          <p>A visual-first learning platform for Bharatanatyam, combining intuitive navigation with hands-on practice to make traditional hand gestures easier to learn and remember.</p>
+        </a>
+      </div>
+    </footer>
+    </div><!-- /cs-main -->
+  </div>
+
+  <!-- ===================== DISANALYSE CASE STUDY ===================== -->
+  <div class="view" id="v-disanalyse">
+    <aside class="cs-sidenav" aria-label="Case study sections">
+      <a class="cs-navitem active" data-cs="cs-top" href="#"><span class="cs-dot"></span><span class="cs-lbl">Overview</span></a>
+      <a class="cs-navitem" data-cs="da-context" href="#"><span class="cs-dot"></span><span class="cs-lbl">Context &amp; gap</span></a>
+      <a class="cs-navitem" data-cs="da-users" href="#"><span class="cs-dot"></span><span class="cs-lbl">Users</span></a>
+      <a class="cs-navitem" data-cs="da-domain" href="#"><span class="cs-dot"></span><span class="cs-lbl">Domain</span></a>
+      <a class="cs-navitem" data-cs="da-start" href="#"><span class="cs-dot"></span><span class="cs-lbl">Starting point</span></a>
+      <a class="cs-navitem" data-cs="da-scope" href="#"><span class="cs-dot"></span><span class="cs-lbl">Scope &amp; flow</span></a>
+      <a class="cs-navitem" data-cs="da-decision" href="#"><span class="cs-dot"></span><span class="cs-lbl">Key decision</span></a>
+      <a class="cs-navitem" data-cs="da-final" href="#"><span class="cs-dot"></span><span class="cs-lbl">Iterations &amp; final design</span></a>
+      <a class="cs-navitem" data-cs="da-testing" href="#"><span class="cs-dot"></span><span class="cs-lbl">Testing</span></a>
+      <a class="cs-navitem" data-cs="da-outcome" href="#"><span class="cs-dot"></span><span class="cs-lbl">Outcome &amp; reflection</span></a>
+    </aside>
+
+    <div class="cs-main">
+    <!-- HERO -->
+    <header class="wrap cs-hero" id="cs-top">
+      <p class="eyebrow cs-crumb"><span class="textlink" data-view="work">Work</span> / DISanalyse</p>
+      <h1 class="cs-title">DISanalyse</h1>
+      <p class="cs-sub">A browser tool that scores how easily a product can be taken apart, straight from its 3D model, so teams can fix end-of-life problems while they’re still cheap to fix.</p>
+      <div class="cs-meta da-meta">
+        <div><span class="cs-ml">Role</span><span class="cs-mv">UX/UI designer &amp; front-end prototyper</span></div>
+        <div><span class="cs-ml">Timeline</span><span class="cs-mv">8 weeks · 2026</span></div>
+        <div><span class="cs-ml">Guide</span><span class="cs-mv">Dr. Sharmistha Banerjee, SSi Lab</span></div>
+        <div><span class="cs-ml">Tools</span><span class="cs-mv">Figma · HTML/CSS/JS (AI-assisted)</span></div>
+        <div><span class="cs-ml">Platform</span><span class="cs-mv">Desktop web, runs fully in-browser</span></div>
+      </div>
+      <img class="cs-hero-img reveal" src="assets/dis-hero.webp" width="1800" height="891" alt="DISanalyse live tool: the Upload step, with a project name, analysis parameters and a drop zone for a 3D model">
+    </header>
+
+    <!-- AT A GLANCE -->
+    <section class="wrap cs-sec">
+      <p class="eyebrow">Project at a glance</p>
+      <h2 class="sec-title serif">DISanalyse, on one idea</h2>
+      <div class="cs-cards3">
+        <div class="cs-card reveal"><span class="cs-tag">01 · Problem</span><p>Designers only learn how hard a product is to take apart once the design is frozen. The lab’s scoring model lived in Excel, usable only by the people who built it.</p></div>
+        <div class="cs-card reveal"><span class="cs-tag">02 · Solution</span><p>Upload a 3D model and get a disassembly score in five guided steps. No install, no backend.</p></div>
+        <div class="cs-card cs-card--sol reveal"><span class="cs-tag">03 · Outcome</span><p>A working prototype in 8 weeks. Testers called it “so simple and understandable”.</p></div>
+      </div>
+    </section>
+
+    <!-- 01 CONTEXT & GAP -->
+    <section class="wrap cs-sec" id="da-context">
+      <div class="cs-secmark"><span class="cs-n">01</span><h2 class="sec-title serif">Context &amp; the gap</h2></div>
+      <p class="cs-lead">Most of a product’s end-of-life is decided at the drawing board.</p>
+      <p class="cs-body">In a circular economy, every material should be recoverable through repair, reuse, remanufacture or recycling. Whether that happens depends largely on one question asked during design: how easily can this be taken apart?</p>
+      <div class="da-stats">
+        <div class="da-stat reveal"><p class="da-num serif">62M t</p><p>of e-waste generated globally every year</p></div>
+        <div class="da-stat reveal"><p class="da-num serif">~22%</p><p>of it is formally collected and recycled; the rest is landfilled or burned</p></div>
+        <div class="da-stat reveal"><p class="da-num serif">80%</p><p>of repairability and recyclability is locked in during the first 20% of design</p></div>
+        <div class="da-stat reveal"><p class="da-num serif">2030</p><p>EU ESPR: Digital Product Passports and disassembly scores become mandatory for many categories</p></div>
+      </div>
+      <p class="cs-figcap">Sources: Global E-waste Monitor 2024 · EU ESPR · Sustainable Product Design, Capgemini Research Institute</p>
+
+      <p class="cs-eyb" style="margin-top:56px;">Competitor analysis</p>
+      <h3 class="cs-lead">Existing tools measure environmental impact, not how hard something is to take apart.</h3>
+      <p class="cs-body">I compared the tools design teams already use. Each covers a piece of the problem, but none scores disassembly from a 3D model in a simple way.</p>
+      <div class="cs-tablewrap">
+        <table class="cs-table da-cmp">
+          <thead><tr><th>Tool</th><th>3D model import</th><th>Disassembly effort (DEI)</th><th>Human effort (TMU)</th><th>Part-level sequence</th><th>Built for</th></tr></thead>
+          <tbody>
+            <tr><td class="cs-tool"><span class="cs-logo"><img src="assets/logo-dis-boothroyd.png" alt="Boothroyd Dewhurst DFMA"></span><span class="cs-toolname">Boothroyd Dewhurst DFMA</span></td><td class="da-no">—</td><td class="da-part">Partial</td><td class="da-no">—</td><td class="da-no">—</td><td>DFM engineers, manual data tables</td></tr>
+            <tr><td class="cs-tool"><span class="cs-logo"><img src="assets/logo-dis-simapro.png" alt="SimaPro"><img src="assets/logo-dis-gabi.png" alt="GaBi"></span><span class="cs-toolname">SimaPro &amp; GaBi</span></td><td class="da-no">—</td><td class="da-no">—</td><td class="da-no">—</td><td class="da-no">—</td><td>LCA specialists</td></tr>
+            <tr><td class="cs-tool"><span class="cs-logo"><img src="assets/logo-dis-solidworks.png" alt="SolidWorks"></span><span class="cs-toolname">SolidWorks Sustainability</span></td><td class="da-yes">✓</td><td class="da-no">—</td><td class="da-no">—</td><td class="da-no">—</td><td>CAD users, simulation</td></tr>
+            <tr><td class="cs-tool"><span class="cs-logo"><img src="assets/logo-dis-openlca.png" alt="OpenLCA"></span><span class="cs-toolname">OpenLCA</span></td><td class="da-no">—</td><td class="da-no">—</td><td class="da-no">—</td><td class="da-no">—</td><td>Academic LCA</td></tr>
+            <tr class="da-us"><td class="cs-tool"><span class="cs-logo"><img src="assets/logo-dis-disanalyse.png" alt="DISanalyse"></span><span class="cs-toolname">DISanalyse</span></td><td class="da-yes">✓</td><td class="da-yes">✓</td><td class="da-yes">✓</td><td class="da-yes">✓</td><td>Designers, planners, analysts</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cs-outcome reveal">
+        <p class="cs-eyb">The opportunity</p>
+        <p>Score disassembly effort and human effort from a 3D model, in one place, for people who aren’t LCA experts.</p>
+      </div>
+    </section>
+
+    <!-- 02 USERS -->
+    <section class="wrap cs-sec" id="da-users">
+      <div class="cs-secmark"><span class="cs-n">02</span><h2 class="sec-title serif">Users</h2></div>
+      <p class="cs-lead">Three roles, one question: how will this product come apart?</p>
+      <p class="cs-body">DISanalyse is a specialist tool. Its users are technically fluent and short on time, so the job is to cut the effort of entering inputs, not to dumb down the domain.</p>
+      <div class="da-users">
+        <div class="da-user reveal">
+          <div class="da-uicon"><img src="assets/dis-user-eng.webp" loading="lazy" alt=""></div>
+          <h4 class="serif">Design engineers</h4>
+          <p class="cs-dl">Needs</p><p>Compare the disassembly effort of design options while the CAD model is still open.</p>
+          <p class="cs-dl">Pain today</p><p class="da-pain">Disassembly gets checked late, after the design is frozen and changes are expensive.</p>
+        </div>
+        <div class="da-user reveal">
+          <div class="da-uicon"><img src="assets/dis-user-plan.webp" loading="lazy" alt=""></div>
+          <h4 class="serif">Production planners</h4>
+          <p class="cs-dl">Needs</p><p>Time, cost and labour estimates for taking products apart at end-of-life.</p>
+          <p class="cs-dl">Pain today</p><p class="da-pain">Estimates are pieced together by hand from spreadsheets and experience.</p>
+        </div>
+        <div class="da-user reveal">
+          <div class="da-uicon"><img src="assets/dis-user-sus.webp" loading="lazy" alt=""></div>
+          <h4 class="serif">Sustainability analysts</h4>
+          <p class="cs-dl">Needs</p><p>Comparable end-of-life metrics across products for ESPR and supplier reporting.</p>
+          <p class="cs-dl">Pain today</p><p class="da-pain">LCA tools report environmental impact, not how recoverable the parts actually are.</p>
+        </div>
+      </div>
+      <p class="cs-eyb" style="margin-top:50px;">What this meant for the design</p>
+      <div class="cs-insights da-three">
+        <div class="cs-ins reveal"><div class="cs-ihead"><span class="cs-ie">Technically skilled</span></div><h4>Speak their language.</h4><p>Keep DEI, TMU and CAD terms. Explain them with tooltips instead of renaming them.</p></div>
+        <div class="cs-ins reveal"><div class="cs-ihead"><span class="cs-ie">Efficiency-focused</span></div><h4>Every click counts.</h4><p>A sensible default for every parameter, and one primary action per step.</p></div>
+        <div class="cs-ins reveal"><div class="cs-ihead"><span class="cs-ie">Data-oriented</span></div><h4>Numbers first.</h4><p>Lead with scores. Charts exist to point at the worst joints, not to decorate.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 DOMAIN -->
+    <section class="wrap cs-sec" id="da-domain">
+      <div class="cs-secmark"><span class="cs-n">03</span><h2 class="sec-title serif">Domain</h2></div>
+      <p class="cs-lead">Two scoring methods, 18 inputs for every joint.</p>
+      <p class="cs-body">To design the flow I first had to understand the maths. DISanalyse runs two established methods on every interface, meaning every place where two parts join.</p>
+      <div class="da-methods">
+        <div class="da-method reveal">
+          <p class="da-mabbr serif">DEI</p><p class="da-mname">Disassembly Effort Index</p>
+          <p class="da-mdesc">How much effort it takes to separate two parts at one joint, as a single number.</p>
+          <p class="da-formula">DEI = Σ pᵢ × repetitions</p>
+          <div class="da-params"><span>Time</span><span>Tool</span><span>Fixture</span><span>Access</span><span>Training</span><span>Hazard</span><span>Force</span></div>
+          <p class="da-src">Kroll &amp; Carver (1999); refined in JRC’s MEISR framework · 7 parameters</p>
+        </div>
+        <div class="da-method reveal">
+          <p class="da-mabbr serif">TMU</p><p class="da-mname">Time Measurement Unit</p>
+          <p class="da-mdesc">The human cost of each disassembly step, from the Methods-Time Measurement standard. 1 TMU = 0.036 s of work.</p>
+          <p class="da-formula">TMU = Σ eᵢ</p>
+          <div class="da-params"><span>Force</span><span>Weight</span><span>Visibility</span><span>Accuracy</span><span>Grasping</span><span>Symmetry</span><span>Torque</span><span>Accessibility</span><span>Posture</span></div>
+          <p class="da-src">Desai &amp; Mital (2003) · 11 parameters</p>
+        </div>
+      </div>
+      <div class="cs-decblock reveal">
+        <p class="cs-eyb">So what for UX</p>
+        <p>A product with 11 joints means ~200 inputs. The real design problem isn’t the dashboard, it’s making that much input feel manageable.</p>
+      </div>
+    </section>
+
+    <!-- 04 STARTING POINT -->
+    <section class="wrap cs-sec" id="da-start">
+      <div class="cs-secmark"><span class="cs-n">04</span><h2 class="sec-title serif">Starting point</h2></div>
+      <p class="cs-lead">What I inherited: a tool that worked, but only for the people who built it.</p>
+      <p class="cs-body">The scoring logic lived in a macro-enabled Excel model, and an earlier student project had wrapped it in a desktop UI. That build proved the scoring worked. I reviewed it against Nielsen’s 10 usability heuristics to decide what to keep and what to change.</p>
+      <div class="da-shots">
+        <figure class="reveal"><img src="assets/dis-old1.webp" loading="lazy" alt="The earlier desktop tool: main workspace"><figcaption>Main workspace</figcaption></figure>
+        <figure class="reveal"><img src="assets/dis-old2.webp" loading="lazy" alt="The earlier desktop tool: interface data visualisation"><figcaption>Interface data visualisation</figcaption></figure>
+        <figure class="reveal"><img src="assets/dis-old3.webp" loading="lazy" alt="The earlier desktop tool: Pareto disassembly effort analysis"><figcaption>Pareto disassembly effort analysis</figcaption></figure>
+      </div>
+      <p class="cs-eyb" style="margin-top:50px;">Heuristic review</p>
+      <h3 class="cs-lead">Six findings that shaped the redesign.</h3>
+      <div class="cs-tablewrap">
+        <table class="cs-table da-heur">
+          <thead><tr><th>Heuristic</th><th>What I found</th><th>Severity</th><th>What I changed</th></tr></thead>
+          <tbody>
+            <tr><td class="cs-tool">Visibility of system status</td><td>Progress bars were small and easy to miss; no sense of where you were in the analysis.</td><td><span class="da-sev major">3 · Major</span></td><td class="cs-opp">A 5-step stepper that is always visible, with completed steps marked.</td></tr>
+            <tr><td class="cs-tool">Recognition over recall</td><td>Parameters hid inside collapsed, nested menus, so users had to remember where things were.</td><td><span class="da-sev major">3 · Major</span></td><td class="cs-opp">Grouped, labelled parameter cards with defaults shown up front.</td></tr>
+            <tr><td class="cs-tool">Aesthetic &amp; minimalist design</td><td>Every input on one dense screen, with no visual hierarchy between values.</td><td><span class="da-sev major">3 · Major</span></td><td class="cs-opp">One task per step and progressive disclosure for advanced inputs.</td></tr>
+            <tr><td class="cs-tool">Match with the real world</td><td>The order of screens didn’t follow how an engineer actually takes a product apart.</td><td><span class="da-sev minor">2 · Minor</span></td><td class="cs-opp">The flow mirrors the real job: model → parts → joints → score.</td></tr>
+            <tr><td class="cs-tool">Error prevention</td><td>No validation, so impossible values silently produced wrong scores.</td><td><span class="da-sev major">3 · Major</span></td><td class="cs-opp">Inline validation with allowed ranges on every field.</td></tr>
+            <tr><td class="cs-tool">User control &amp; clear next step</td><td>Weak calls to action left users unsure what to do next.</td><td><span class="da-sev minor">2 · Minor</span></td><td class="cs-opp">One primary action per screen, with Back always available.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cs-figcap">Severity scores are averages from testing with 5 users, who rated each heuristic on a 0–4 scale.</p>
+    </section>
+
+    <!-- 05 SCOPE & FLOW -->
+    <section class="wrap cs-sec" id="da-scope">
+      <div class="cs-secmark"><span class="cs-n">05</span><h2 class="sec-title serif">Scope &amp; flow</h2></div>
+      <p class="cs-lead">Eight weeks, so I decided early what not to build.</p>
+      <p class="cs-body">I used MoSCoW to rank features against the heuristic findings and the time I had. Anything that didn’t help someone get from a model to a trustworthy score was pushed out.</p>
+      <div class="da-moscow">
+        <div class="da-mcol da-m reveal"><p class="da-mk serif">M</p><p class="da-mt">Must have</p><ul><li>Step-by-step workflow with a visible stepper</li><li>Parts and interfaces navigation</li><li>Validation and error feedback</li><li>Save and edit a project</li></ul></div>
+        <div class="da-mcol da-s reveal"><p class="da-mk serif">S</p><p class="da-mt">Should have</p><ul><li>Progressive disclosure of advanced inputs</li><li>Grouped parameters</li><li>Part hierarchy tree</li><li>Consistent interaction patterns</li></ul></div>
+        <div class="da-mcol da-c reveal"><p class="da-mk serif">C</p><p class="da-mt">Could have</p><ul><li>Automatic part recognition</li><li class="da-promoted">Automatic interface detection</li><li>Customisable dashboard</li><li>Exportable reports</li></ul></div>
+        <div class="da-mcol da-w reveal"><p class="da-mk serif">W</p><p class="da-mt">Won’t have (this version)</p><ul><li>Fully automated AI assessment</li><li>Mobile app</li><li>Cloud-based multi-user system</li></ul></div>
+      </div>
+      <div class="cs-scoping reveal">
+        <p class="cs-eyb">One exception</p>
+        <p>Interface detection started as a “Could have”, but without it users would define every joint by hand, so it became essential to the flow. That led to the key decision below.</p>
+      </div>
+
+      <p class="cs-eyb" style="margin-top:56px;">The flow</p>
+      <h3 class="cs-lead">From CAD file to score in five steps.</h3>
+      <p class="cs-body">The flow mirrors how an engineer actually reasons about taking a product apart: what is it made of, where do the parts join, and how hard is each joint?</p>
+      <div class="da-flowimg reveal"><img src="assets/dis-flow.webp" width="2280" height="230" loading="lazy" alt="Five connected step icons: upload, model, interfaces, scoring, report"></div>
+      <div class="da-steps5">
+        <div class="reveal"><p class="da-sn">01</p><h4 class="serif">Upload</h4><p>OBJ, GLTF or GLB. OBJ is converted to GLB automatically. Project defaults are set here.</p></div>
+        <div class="reveal"><p class="da-sn">02</p><h4 class="serif">Model</h4><p>A 3D viewer and part tree to check what was detected.</p></div>
+        <div class="reveal"><p class="da-sn">03</p><h4 class="serif">Interfaces</h4><p>Joints are paired automatically from part names, then reviewed.</p></div>
+        <div class="reveal"><p class="da-sn">04</p><h4 class="serif">Scoring</h4><p>DEI and TMU inputs for each joint, grouped, with defaults.</p></div>
+        <div class="reveal"><p class="da-sn">05</p><h4 class="serif">Report</h4><p>Score, time and cost, with the worst joints first. Export.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 KEY DECISION -->
+    <section class="wrap cs-sec" id="da-decision">
+      <div class="cs-secmark"><span class="cs-n">06</span><h2 class="sec-title serif">Key decision</h2></div>
+      <p class="cs-lead">How does the tool know which parts connect?</p>
+      <p class="cs-body">Every score depends on knowing where two parts join. Without automatic detection, users would define 30+ joints by hand. With 8 weeks and no coding background, I weighed three options.</p>
+      <div class="da-options">
+        <div class="da-opt reveal">
+          <p class="da-ol">Option A</p><h4 class="serif">Manual pairing</h4>
+          <p class="da-od">Users click two parts in the 3D view to define each joint.</p>
+          <p class="da-pro"><b>+</b> Precise; no prep needed in CAD.</p>
+          <p class="da-con"><b>–</b> Slow for 30+ parts, and 3D picking was beyond what I could build in time.</p>
+        </div>
+        <div class="da-opt da-opt--chosen reveal">
+          <p class="da-ol">Option B <span class="cs-opt-chosen">Chosen for v1</span></p><h4 class="serif">Naming convention</h4>
+          <p class="da-od">Parts named <code>partA_snap1</code> and <code>partB_snap1</code> are paired automatically on upload.</p>
+          <p class="da-pro"><b>+</b> Fast, buildable and works with OBJ, GLTF and GLB exports.</p>
+          <p class="da-con"><b>–</b> Moves prep work into CAD, and a typo silently breaks a joint.</p>
+        </div>
+        <div class="da-opt reveal">
+          <p class="da-ol">Option C</p><h4 class="serif">Geometry / AI detection</h4>
+          <p class="da-od">Infer contact points directly from the mesh.</p>
+          <p class="da-pro"><b>+</b> Zero effort for the user.</p>
+          <p class="da-con"><b>–</b> Unreliable on exported meshes, and explicitly a “Won’t have”.</p>
+        </div>
+      </div>
+      <div class="da-code reveal">
+        <p class="cs-eyb">How it works</p>
+        <p><code>lid_snap1</code> ↔ <code>body_snap1</code> <span>→ 1 interface (snap fit)</span></p>
+        <p><code>lid_snap1_screw2</code> <span>→ 2 interfaces on one part</span></p>
+      </div>
+      <p class="cs-eyb" style="margin-top:44px;">How I reduced the cost of option B</p>
+      <div class="cs-cards3" style="margin-top:14px;">
+        <div class="cs-card reveal"><span class="cs-tag">Guide it where it’s needed</span><p>The naming rule and an example sit on the upload screen, before the user exports from CAD.</p></div>
+        <div class="cs-card reveal"><span class="cs-tag">Review before scoring</span><p>Detected joints are listed in step 3, so naming mistakes surface before any scoring effort.</p></div>
+        <div class="cs-card cs-card--sol reveal"><span class="cs-tag">Plan the fallback</span><p>Manual pairing (option A) is first on the roadmap, for parts that arrive unnamed.</p></div>
+      </div>
+    </section>
+
+    <!-- 07 ITERATIONS & FINAL DESIGN -->
+    <section class="wrap cs-sec" id="da-final">
+      <div class="cs-secmark"><span class="cs-n">07</span><h2 class="sec-title serif">Iterations &amp; final design</h2></div>
+      <p class="cs-lead">Four directions before settling on the final structure.</p>
+      <p class="cs-body">Each round changed how users move between model, parts, joints and score.</p>
+      <div class="da-iters">
+        <figure class="reveal"><img src="assets/dis-iter1.webp" loading="lazy" alt="Round 1 wireframe: single home screen"><figcaption><span class="da-sn">Round 01</span><b>Single home screen</b>One dense screen overwhelmed first-time users. Splitting the work by activity reduced cognitive load.</figcaption></figure>
+        <figure class="reveal"><img src="assets/dis-iter2.webp" loading="lazy" alt="Round 2 wireframe: step-by-step flow"><figcaption><span class="da-sn">Round 02</span><b>Step-by-step flow</b>A linear flow with completion guards kept users moving towards a finished analysis.</figcaption></figure>
+        <figure class="reveal"><img src="assets/dis-iter3.webp" loading="lazy" alt="Round 3 wireframe: clear input sections"><figcaption><span class="da-sn">Round 03</span><b>Clear input sections</b>Visually separate input groups and one clear CTA made long forms feel shorter.</figcaption></figure>
+        <figure class="reveal"><img src="assets/dis-iter4.webp" loading="lazy" alt="Round 4 wireframe: one-screen results"><figcaption><span class="da-sn">Round 04</span><b>One-screen results</b>A single overview puts every result together instead of spreading it across tabs.</figcaption></figure>
+      </div>
+
+      <p class="cs-eyb" style="margin-top:60px;">The final tool</p>
+      <h3 class="cs-lead">Five steps, one clear action per screen.</h3>
+      <p class="cs-body">Each screen traces back to a finding from the heuristic review.</p>
+
+      <div class="da-final reveal">
+        <img src="assets/dis-step1.webp" width="1800" height="1027" loading="lazy" alt="Step 1, Upload: project name, analysis defaults and the part-naming rule">
+        <div class="da-ftext"><p class="cs-mn">Step 01</p><h4 class="serif">Upload</h4><p>Project name, analysis defaults and the part-naming rule sit together, so users set everything up before they leave CAD. Defaults are pre-filled so users can start right away; experts can override them.</p><span class="cs-solves">Fixes → Recognition over recall · Error prevention</span></div>
+      </div>
+      <div class="da-final reveal">
+        <img src="assets/dis-step2.webp" width="1800" height="978" loading="lazy" alt="Step 2, Model: a 3D viewer beside a collapsible part tree">
+        <div class="da-ftext"><p class="cs-mn">Step 02</p><h4 class="serif">Model &amp; part tree</h4><p>A 3D viewer sits next to a collapsible part tree, so users can check every detected part before defining any joints.</p><span class="cs-solves">Fixes → Visibility of system status · Match with the real world</span></div>
+      </div>
+      <div class="da-final reveal">
+        <img src="assets/dis-step3.webp" width="1800" height="972" loading="lazy" alt="Step 3, Interfaces: joints detected from part names, listed for review">
+        <div class="da-ftext"><p class="cs-mn">Step 03</p><h4 class="serif">Interfaces review</h4><p>Joints detected from part names are listed for review, so a naming mistake shows up before any scoring starts.</p><span class="cs-solves">Fixes → Error prevention · User control</span></div>
+      </div>
+      <div class="da-final reveal">
+        <img src="assets/dis-step4.webp" width="1800" height="972" loading="lazy" alt="Step 4, Scoring: DEI and TMU inputs grouped per joint with defaults">
+        <div class="da-ftext"><p class="cs-mn">Step 04</p><h4 class="serif">DEI / TMU scoring</h4><p>Scoring inputs are grouped per joint and pre-filled with defaults, with advanced parameters tucked away until they’re needed.</p><span class="cs-solves">Fixes → Aesthetic &amp; minimalist design · Recognition over recall</span></div>
+      </div>
+      <div class="da-final reveal">
+        <img src="assets/dis-step5.webp" width="1800" height="972" loading="lazy" alt="Step 5, Report: headline DEI, TMU, time and cost, then the worst joints ranked">
+        <div class="da-ftext"><p class="cs-mn">Step 05</p><h4 class="serif">Report</h4><p>Headline numbers first (DEI, TMU, time, cost), then the worst joints ranked, so the reader knows what to redesign without reading a table.</p><span class="cs-solves">Fixes → Visibility of system status · Aesthetic &amp; minimalist design</span></div>
+      </div>
+      <p class="cs-figcap">Values are for representation only.</p>
+    </section>
+
+    <!-- 08 TESTING -->
+    <section class="wrap cs-sec" id="da-testing">
+      <div class="cs-secmark"><span class="cs-n">08</span><h2 class="sec-title serif">Testing</h2></div>
+      <p class="cs-lead">Five users, one task: score a real product end to end.</p>
+      <p class="cs-body">A small first round to find the biggest friction before scaling up. The results are directional, not conclusive.</p>
+      <div class="cs-p2defs da-testmeta">
+        <div><p class="cs-dl">Participants</p><p>5 · product design students and a PhD scholar</p></div>
+        <div><p class="cs-dl">Method</p><p>Moderated think-aloud, ~20 min each</p></div>
+        <div><p class="cs-dl">Task</p><p>Upload a model, define its joints and get a score</p></div>
+        <div><p class="cs-dl">Measures</p><p>Completion, time on task, issues, SUS score</p></div>
+      </div>
+      <div class="cs-diff reveal">
+        <div class="cs-diff-list">
+          <p class="cs-eyb">What worked</p>
+          <ul>
+            <li>“It is easy to understand.” <span class="da-who">· Participant 1, product design student</span></li>
+            <li>“Having the 3D model in sight and clicking on the part to find the interfaces is interesting.” <span class="da-who">· Participant 5, PhD scholar</span></li>
+            <li>All five found the prototype much easier to walk through than the earlier interface.</li>
+          </ul>
+        </div>
+        <div class="cs-diff-quote">
+          <p class="cs-dq">“Looks so simple and understandable.”</p>
+          <p class="cs-dq-label">What users said in early tests</p>
+        </div>
+      </div>
+      <p class="cs-eyb" style="margin-top:50px;">What broke → what I changed</p>
+      <div class="da-issues">
+        <div class="cs-decision reveal">
+          <p class="cs-dn">Issue 01</p>
+          <h4 class="serif">Interface details felt overwhelming</h4>
+          <div class="cs-ba"><div class="cs-chip cs-before"><span class="cs-cl">What broke</span>P2 struggled to choose an interface and fill in its metrics.</div><span class="cs-arr">→</span><div class="cs-chip cs-after"><span class="cs-cl">What I changed</span>A separate interface page to review, rename and edit interfaces.</div></div>
+        </div>
+        <div class="cs-decision reveal">
+          <p class="cs-dn">Issue 02</p>
+          <h4 class="serif">Interface progress was unclear</h4>
+          <div class="cs-ba"><div class="cs-chip cs-before"><span class="cs-cl">What broke</span>P1 knew how many interfaces there were, but not which ones were already filled in.</div><span class="cs-arr">→</span><div class="cs-chip cs-after"><span class="cs-cl">What I changed</span>A dot-based tracker showing assessment progress across interfaces.</div></div>
+        </div>
+        <div class="cs-decision reveal">
+          <p class="cs-dn">Issue 03</p>
+          <h4 class="serif">DEI and TMU selection took time</h4>
+          <div class="cs-ba"><div class="cs-chip cs-before"><span class="cs-cl">What broke</span>P5 asked if choosing DEI and TMU values could be faster.</div><span class="cs-arr">→</span><div class="cs-chip cs-after"><span class="cs-cl">What I kept</span>The selection step stays: DEI and TMU are essential inputs for the final analysis.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 OUTCOME & REFLECTION -->
+    <section class="wrap cs-sec" id="da-outcome">
+      <div class="cs-secmark"><span class="cs-n">09</span><h2 class="sec-title serif">Outcome &amp; reflection</h2></div>
+      <p class="cs-lead">A tool, a UI kit and a scoring framework the lab can keep building on.</p>
+      <div class="cs-cards3 da-out">
+        <div class="cs-card reveal"><span class="cs-tag">01 · Web tool</span><p>Runs entirely in the browser: no install, no backend. Upload, score and export in a single tab.</p><img class="da-outimg" src="assets/dis-laptop.webp" loading="lazy" alt="DISanalyse running on a laptop"></div>
+        <div class="cs-card reveal"><span class="cs-tag">02 · UI &amp; component kit</span><p>Type, colour, components and motion, tuned for dense engineering tools.</p><img class="da-outimg" src="assets/dis-kit.webp" loading="lazy" alt="UI kit: Instrument Serif and Inter type, green and near-black colour palette"></div>
+        <div class="cs-card cs-card--sol reveal"><span class="cs-tag">03 · Scoring framework</span><p>DEI and TMU re-implemented in JavaScript from the Excel model: open to inspection and repeatable.</p></div>
+      </div>
+      <div class="cs-refl">
+        <div class="cs-refl-card reveal">
+          <h4 class="serif">What I learned</h4>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">Reduce input effort, don’t hide complexity</p><p class="cs-refl-desc">Designing for experts meant the DEI and TMU terms stayed; the friction around them went.</p></div>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">Building it forces trade-offs</p><p class="cs-refl-desc">Building it myself, with AI help, forced trade-offs a static mock never would. The naming convention is the clearest example.</p></div>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">Validate against the original</p><p class="cs-refl-desc">A working Excel macro would have let me compare assessment results and verify the accuracy of my implementation.</p></div>
+        </div>
+        <div class="cs-refl-card reveal">
+          <h4 class="serif">Limitations</h4>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">Limited scalability</p><p class="cs-refl-desc">The prototype struggles with complex assemblies that have a large number of interfaces (around 100).</p></div>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">Part-naming dependency</p><p class="cs-refl-desc">Parts must follow a predefined naming convention in the CAD file for interfaces to be detected.</p></div>
+          <div class="cs-refl-item"><p class="cs-refl-lbl">No saved progress</p><p class="cs-refl-desc">Because it runs entirely in the browser, users can’t save, resume or keep a history of assessments.</p></div>
+        </div>
+      </div>
+      <p class="cs-eyb" style="margin-top:44px;">What’s next</p>
+      <div class="da-next">
+        <span>Manual interface pairing</span><span>SolidWorks (.SLDASM) import</span><span>Material end-of-life database</span><span>Animated disassembly sequence</span><span>Multi-user review &amp; comments</span><span>LCA integration</span>
+      </div>
+      <a class="cs-solves da-live" href="https://vanikalyani.github.io/DISanalyse" target="_blank" rel="noopener">Try the live tool → vanikalyani.github.io/DISanalyse</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="wrap cs-foot">
+      <div class="cs-foot-top">
+        <a class="cs-foot-back" data-view="work" href="#">← Back to all work</a>
+        <a class="cs-foot-totop cs-totop" href="#">Back to Top ↑</a>
+      </div>
+      <div class="cs-foot-lead">
+        <h2 class="serif">Thanks for reading.</h2>
+        <p>If you want the full walkthrough or the Figma file, I’m always happy to talk.</p>
+        <a class="cs-foot-email" href="mailto:vanikalyanirapellyyy@gmail.com">vanikalyanirapellyyy@gmail.com</a>
+      </div>
+      <p class="cs-eyb cs-foot-eyb">More projects</p>
+      <div class="cs-next-grid">
+        <a class="cs-next" data-view="sahakaar" href="#">
+          <div class="cs-next-img"><img src="assets/sahakaar-cover.webp" loading="lazy" alt="Sahakaar case study cover: never miss an order, never lose control"></div>
+          <h4 class="serif">Sahakaar <span>UX / AI · 2026</span></h4>
+          <p>An AI assistant that runs a small business’s customer chats, while the owner keeps control of every price, promise and conversation.</p>
         </a>
         <a class="cs-next" href="https://www.behance.net/gallery/254980515/Mudra-Bharatanatyam-Mudras-Learning-Platform" target="_blank" rel="noopener">
           <div class="cs-next-img"><img src="assets/mudra.jpg" width="1200" height="960" loading="lazy" alt="Mudra, a Bharatanatyam hand-gesture learning platform"></div>
@@ -1278,6 +1770,7 @@ document.addEventListener('DOMContentLoaded', function(){
         el.addEventListener('click', function(e){ e.preventDefault(); showView(el.getAttribute('data-view')); });
       });
 
+
       // About: click the portrait to reveal the hobby doodles (click again to tuck them away)
       var stage = document.getElementById('doodleStage');
       if(stage){
@@ -1376,15 +1869,18 @@ document.addEventListener('DOMContentLoaded', function(){
 <script>
 (function(){
   function init(){
-    var view=document.getElementById('v-sahakaar'); if(!view) return;
+    ['v-sahakaar','v-disanalyse'].forEach(function(vid){ initView(document.getElementById(vid)); });
+  }
+  function initView(view){
+    if(!view) return;
     var items=Array.prototype.slice.call(view.querySelectorAll('.cs-navitem'));
-    function go(id){ if(id==='cs-top'){ window.scrollTo({top:0,behavior:'smooth'}); return; } var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+    function go(id){ if(id==='cs-top'){ window.scrollTo({top:0,behavior:'smooth'}); return; } var el=view.querySelector('#'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
     items.forEach(function(it){ it.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); go(it.getAttribute('data-cs')); }); });
     var tt=view.querySelector('.cs-totop'); if(tt) tt.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); window.scrollTo({top:0,behavior:'smooth'}); });
     function spy(){
       if(!view.classList.contains('active')) return;
       var cur=items[0];
-      items.forEach(function(it){ var el=document.getElementById(it.getAttribute('data-cs')); if(!el) return; if(el.getBoundingClientRect().top<=150) cur=it; });
+      items.forEach(function(it){ var el=view.querySelector('#'+it.getAttribute('data-cs')); if(!el) return; if(el.getBoundingClientRect().top<=150) cur=it; });
       items.forEach(function(it){ it.classList.toggle('active', it===cur); });
     }
     window.addEventListener('scroll',spy,{passive:true});
